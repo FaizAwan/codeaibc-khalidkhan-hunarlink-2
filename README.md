@@ -1,2 +1,5 @@
-# codeaibc-khalidkhan-hunarlink-2
-hunarlink by khalid
+# hunarlink
+
+Built by **khalid** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/khalidkhan/hunarlink-2/

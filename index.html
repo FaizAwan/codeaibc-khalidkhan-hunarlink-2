@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HunarLink — Connecting Clients and Freelancers</title>
+<meta name="description" content="Connect with skilled freelancers for video editing, AI videos, graphic design, photo editing, website development and digital marketing on HunarLink.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HunarLink">
+<meta property="og:title" content="HunarLink — Connecting Clients and Freelancers">
+<meta property="og:description" content="Video editing, AI videos, design, photo editing, websites and marketing — find the skill here, get the work done here.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B6BCB'/%3E%3Cpolyline points='8,40 20,24 30,40 42,24 56,40' fill='none' stroke='%23FFFFFF' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f5f8fd; --bg-blue:#eef5ff;
+  --ink:#10233f; --soft:#4d5f7a; --faint:#7c8da6;
+  --blue:#0b6bcb; --blue-dark:#084f96; --cyan:#0891b2; --violet:#7c5cd6;
+  --line:#dfe8f3; --line-strong:#c9d8ec;
+  --grad:linear-gradient(92deg,#0b6bcb,#7c5cd6 58%,#0891b2);
+  --shadow:0 10px 34px rgba(16,52,96,.10);
+  --shadow-lg:0 26px 60px rgba(16,52,96,.16);
+  --radius:18px; --max:1200px;
+  color-scheme:light;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65;overflow-x:clip;max-width:100vw}
+h1,h2,h3,h4{font-family:Manrope,Inter,sans-serif;line-height:1.16;letter-spacing:-.015em;color:var(--ink)}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img,svg{max-width:100%}
+:focus-visible{outline:3px solid rgba(11,107,203,.45);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;animation:gradShift 8s ease-in-out infinite alternate}
+@keyframes gradShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+.zig{display:block;width:120px;height:14px;margin:14px 0 0}
+.zig polyline{fill:none;stroke:url(#zigGrad);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:190;stroke-dashoffset:190;animation:zigDraw 1.6s .25s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes zigDraw{to{stroke-dashoffset:0}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:13px 26px;border-radius:12px;
+  font-family:Manrope,sans-serif;font-weight:800;font-size:15.5px;border:1.5px solid transparent;cursor:pointer;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease;text-decoration:none;position:relative;overflow:hidden}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 12px 28px rgba(11,107,203,.30)}
+.btn-primary:hover{background:var(--blue-dark);box-shadow:0 16px 34px rgba(11,107,203,.36)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line-strong)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue);background:var(--bg-blue)}
+.btn-wa{background:#1da851;color:#fff;box-shadow:0 12px 28px rgba(29,168,81,.28)}
+.btn-wa:hover{background:#178a43}
+.btn .arr{transition:transform .25s ease}
+.btn:hover .arr{transform:translateX(4px)}
+.bg-fx{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(900px 520px at 88% -12%,rgba(11,107,203,.10),transparent 60%),
+  radial-gradient(760px 480px at -12% 34%,rgba(124,92,214,.08),transparent 60%),
+  radial-gradient(700px 500px at 62% 112%,rgba(8,145,178,.07),transparent 60%),#fff}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:drift 24s ease-in-out infinite alternate}
+.orb1{width:420px;height:420px;background:#bcd9fb;top:-160px;right:-80px}
+.orb2{width:340px;height:340px;background:#ddd2fb;top:46%;left:-170px;animation-delay:-8s}
+.orb3{width:260px;height:260px;background:#bfe9f2;bottom:-120px;right:22%;animation-delay:-14s;opacity:.4}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-56px,46px) scale(1.1)}}
+.trail{display:none}
+/* header */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s ease}
+header.nav.scrolled{box-shadow:0 8px 30px rgba(16,52,96,.10)}
+.nav-in{display:flex;align-items:center;gap:24px;min-height:72px}
+.logo{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800;font-size:22px;color:var(--ink)}
+.logo:hover{text-decoration:none}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,#0b6bcb,#7c5cd6);display:grid;place-items:center;flex:none;box-shadow:0 8px 20px rgba(11,107,203,.30)}
+.logo-mark svg{width:27px;height:17px}
+.logo-mark polyline{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+nav.main{display:flex;gap:2px;margin-left:auto}
+nav.main a{color:var(--soft);font-weight:600;font-size:15px;padding:10px 13px;border-radius:10px;position:relative}
+nav.main a:hover{color:var(--blue);text-decoration:none;background:var(--bg-blue)}
+nav.main a.active{color:var(--blue)}
+nav.main a.active::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2.5px;border-radius:2px;background:var(--grad)}
+.nav-cta{margin-left:8px;min-height:46px;padding:10px 22px}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;background:#fff;border:1.5px solid var(--line-strong);cursor:pointer;place-items:center}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);margin:2.6px auto;border-radius:2px;transition:.3s}
+.mobile-menu{display:none;flex-direction:column;gap:2px;padding:10px 20px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.mobile-menu a{color:var(--ink);font-weight:600;padding:13px 10px;border-radius:10px;min-height:46px}
+.mobile-menu a:hover{background:var(--bg-blue);text-decoration:none}
+.mobile-menu.open{display:flex}
+/* hero */
+.hero{padding:66px 0 58px;position:relative;overflow:clip;background:linear-gradient(180deg,#f2f8ff 0%,#ffffff 88%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero-grid>div:first-child>*{animation:heroUp .9s cubic-bezier(.16,.84,.3,1) both}
+.hero-grid>div:first-child>*:nth-child(2){animation-delay:.08s}
+.hero-grid>div:first-child>*:nth-child(3){animation-delay:.16s}
+.hero-grid>div:first-child>*:nth-child(4){animation-delay:.24s}
+.hero-grid>div:first-child>*:nth-child(5){animation-delay:.34s}
+.hero-grid>div:first-child>*:nth-child(6){animation-delay:.44s}
+.hero-grid>div:first-child>*:nth-child(7){animation-delay:.54s}
+.hero-grid>div:first-child>*:nth-child(8){animation-delay:.64s}
+@keyframes heroUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;font-size:13px;font-weight:700;color:var(--blue-dark);background:#e3f0fd;border:1px solid #bcd9fb}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(37px,5.2vw,60px);font-weight:800;margin:20px 0 4px}
+.hero .lead{color:var(--soft);font-size:18px;max-width:570px;margin-top:16px}
+.hero-checks{list-style:none;margin-top:22px;display:grid;gap:10px}
+.hero-checks li{display:flex;gap:11px;align-items:flex-start;color:var(--ink);font-weight:600;font-size:15.5px}
+.hero-checks .check-ic{margin-top:1px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-ctas .btn{min-height:56px;padding:15px 30px;font-size:16.5px;border-radius:14px}
+.searchbar{margin-top:26px;display:flex;gap:8px;max-width:570px;background:#fff;border:1.5px solid var(--line-strong);border-radius:14px;padding:6px;box-shadow:var(--shadow)}
+.searchbar input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font-size:15.5px;padding:0 14px;font-family:inherit}
+.searchbar input::placeholder{color:var(--faint)}
+.searchbar input:focus{outline:none}
+.searchbar button{flex:none;border-radius:10px}
+.searchbar:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(11,107,203,.14)}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:13.5px;font-weight:600;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:#fff}
+.chip b{color:var(--blue)}
+/* hero stage (light 3D) */
+.stage{position:relative;min-height:500px;perspective:1100px;animation:stageIn 1.2s .15s cubic-bezier(.16,.84,.3,1) both}
+@keyframes stageIn{from{opacity:0;transform:translateY(40px) scale(.95)}to{opacity:1;transform:none}}
+#hero3d{position:absolute;inset:-6% -8%;width:116%;height:112%;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.1s ease}
+.stage.has-3d #hero3d{opacity:1}
+.stage.has-3d .globe{opacity:.35}
+.stage.has-3d .orbit{opacity:.45}
+.globe{position:absolute;inset:0;margin:auto;width:min(420px,88%);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,rgba(8,145,178,.20),rgba(11,107,203,.10) 48%,rgba(124,92,214,.08) 74%);
+  border:1px solid rgba(11,107,203,.30);box-shadow:0 24px 70px rgba(11,107,203,.18),inset 0 0 60px rgba(11,107,203,.12);
+  animation:floaty 7s ease-in-out infinite;transition:opacity 1.1s ease;z-index:0;
+  transform:translate(calc(var(--px,0px) * .35),calc(var(--py,0px) * .35))}
+.globe svg{position:absolute;inset:0;width:100%;height:100%}
+.globe .mer{fill:none;stroke:rgba(11,107,203,.30);stroke-width:1}
+.orbit{position:absolute;inset:0;margin:auto;width:min(510px,100%);aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(124,92,214,.45);animation:spin 48s linear infinite;transition:opacity 1.1s ease;z-index:0}
+.orbit i{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--cyan)}
+.orbit i:nth-child(1){top:-6px;left:50%}.orbit i:nth-child(2){bottom:12%;left:4%;background:var(--violet)}
+.orbit i:nth-child(3){bottom:12%;right:4%;background:var(--blue)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-13px}}
+.dash{position:absolute;left:50%;top:52%;z-index:3;width:min(365px,88%);background:#fff;border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow-lg);padding:20px;transform-style:preserve-3d;transition:transform .35s ease-out;
+  transform:translate(-50%,-50%) translate(var(--px,0px),var(--py,0px)) rotateX(calc(5deg + var(--dry,0deg))) rotateY(calc(-8deg + var(--drx,0deg)));
+  animation:floaty 6.5s ease-in-out infinite}
+.dash-head{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.dot{width:10px;height:10px;border-radius:50%}
+.dash-head span{font-family:Manrope,sans-serif;font-weight:800;font-size:14px;margin-left:6px;color:var(--ink)}
+.dash-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:13px;background:var(--bg-soft);border:1px solid var(--line);margin-bottom:10px;transition:transform .3s ease,border-color .3s ease,background .3s ease}
+.dash-row:hover{transform:translateX(5px);border-color:#bcd9fb;background:var(--bg-blue)}
+.dash-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;background:linear-gradient(140deg,#dbeafe,#e9e2fd)}
+.dash-ic svg{width:20px;height:20px;stroke:var(--blue-dark);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dash-row b{font-size:14px;display:block;line-height:1.3;color:var(--ink)}
+.dash-row small{color:var(--soft);font-size:12.5px}
+.dash-tag{margin-left:auto;font-size:11.5px;font-weight:800;color:#0b5a2e;background:#d3f4df;border-radius:999px;padding:3px 10px;flex:none}
+.float-card{position:absolute;z-index:4;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 17px;box-shadow:var(--shadow);animation:floatPara 6.5s ease-in-out infinite}
+.float-card b{font-family:Manrope,sans-serif;font-size:14.5px;display:block;color:var(--ink)}
+.float-card small{color:var(--soft);font-size:12.5px}
+@keyframes floatPara{0%,100%{transform:translate(calc(var(--px,0px) * var(--depth,-1.4)),calc(var(--py,0px) * var(--depth,-1.4))) translateY(0)}
+  50%{transform:translate(calc(var(--px,0px) * var(--depth,-1.4)),calc(var(--py,0px) * var(--depth,-1.4))) translateY(-11px)}}
+.fc1{top:2%;left:0;--depth:-1.5}.fc2{bottom:3%;right:0;--depth:-1.1;animation-delay:-3s}
+.fc3{top:9%;right:1%;--depth:-1.9;padding:10px 15px;animation-delay:-1.6s}
+.fc4{bottom:11%;left:0;--depth:-1.7;padding:10px 15px;animation-delay:-4.2s}
+.fc3 b,.fc4 b{font-size:13px}
+.pill-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:var(--blue);animation:pulse 2s infinite}
+.fc4 .pill-dot{background:var(--violet)}
+/* sections */
+section.block{padding:68px 0}
+section.block.alt{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:740px;margin-bottom:40px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head.center .zig{margin-left:auto;margin-right:auto}
+.sec-head h2{font-size:clamp(28px,3.7vw,42px);font-weight:800}
+.sec-head p{color:var(--soft);margin-top:15px;font-size:16.5px}
+.grid{display:grid;gap:20px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:27px;box-shadow:0 4px 18px rgba(16,52,96,.05);
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;position:relative;transform-style:preserve-3d}
+.card:hover{transform:translateY(-5px);border-color:#bcd9fb;box-shadow:var(--shadow)}
+a.card{color:inherit;display:block}
+a.card:hover{text-decoration:none}
+.card-ic{width:55px;height:55px;border-radius:15px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(140deg,#dbeafe,#e9e2fd);border:1px solid #cfdef5;transition:transform .45s cubic-bezier(.2,.9,.3,1.4)}
+.card-ic svg{width:27px;height:27px;stroke:var(--blue-dark);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .card-ic{transform:translateZ(30px) rotate(-6deg) scale(1.08)}
+.card h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.card p{color:var(--soft);font-size:15px}
+.card .more{display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-weight:800;font-size:14.5px;color:var(--blue)}
+.card .more .arr{transition:transform .25s}
+.card:hover .more .arr{transform:translateX(4px)}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tag{font-size:12px;font-weight:800;color:var(--blue-dark);background:#e3f0fd;border:1px solid #bcd9fb;border-radius:999px;padding:4px 11px}
+.tag.gray{color:var(--soft);background:var(--bg-soft);border-color:var(--line)}
+/* trust strip */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.trust>div{padding:24px 26px;display:flex;gap:14px;align-items:flex-start}
+.trust>div+div{border-left:1px solid var(--line)}
+.trust b{font-family:Manrope,sans-serif;font-size:15.5px;display:block;color:var(--ink)}
+.trust small{color:var(--soft);font-size:13.5px;line-height:1.5;display:block;margin-top:3px}
+.trust .t-ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--bg-blue);border:1px solid #cfdef5}
+.trust .t-ic svg{width:21px;height:21px;stroke:var(--blue-dark);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* showcase idea cards */
+.show-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.show-visual{height:168px;position:relative;display:grid;place-items:center;overflow:hidden}
+.show-visual svg.big{width:74px;height:74px;stroke:rgba(255,255,255,.95);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.2,.9,.3,1.3)}
+.show-card:hover .show-visual svg.big{transform:scale(1.14) rotate(-5deg)}
+.show-visual::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(240px 130px at 82% 8%,rgba(255,255,255,.35),transparent 60%),
+  repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 26px)}
+.show-visual .zigline{position:absolute;left:18px;bottom:14px;width:86px;height:11px;z-index:1}
+.show-visual .zigline polyline{fill:none;stroke:rgba(255,255,255,.85);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.sv1{background:linear-gradient(130deg,#0b6bcb,#0891b2)}
+.sv2{background:linear-gradient(130deg,#7c5cd6,#0b6bcb)}
+.sv3{background:linear-gradient(130deg,#0891b2,#1da851)}
+.sv4{background:linear-gradient(130deg,#084f96,#7c5cd6)}
+.sv5{background:linear-gradient(130deg,#b45309,#d97706)}
+.sv6{background:linear-gradient(130deg,#0e7490,#0b6bcb)}
+.show-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.show-body h3{font-size:18px}
+.show-body p{flex:1}
+.show-cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:800;font-size:14.5px;color:var(--blue)}
+.show-cta .arr{transition:transform .25s}
+.show-card:hover .show-cta .arr{transform:translateX(4px)}
+/* benefits */
+.benefit{padding:30px 28px}
+.benefit h3{font-size:20px}
+.benefit .card-ic{width:50px;height:50px}
+/* how it works */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.flow::before{content:"";position:absolute;top:27px;left:9%;right:9%;height:2.5px;border-radius:3px;
+  background:linear-gradient(90deg,transparent,var(--blue),var(--violet),var(--cyan),transparent);background-size:220% 100%;
+  animation:flowLine 3.6s linear infinite;opacity:.75}
+@keyframes flowLine{from{background-position:130% 0}to{background-position:-90% 0}}
+.flow::after{content:"";position:absolute;top:21px;left:8%;width:13px;height:13px;border-radius:50%;background:var(--blue);
+  box-shadow:0 0 0 5px rgba(11,107,203,.18);animation:flowDot 5.4s ease-in-out infinite}
+@keyframes flowDot{0%{left:8%;opacity:0}8%{opacity:1}88%{opacity:1}100%{left:90%;opacity:0}}
+.step{text-align:center;padding:0 8px;position:relative}
+.step-num{width:55px;height:55px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1;
+  font-family:Manrope,sans-serif;font-weight:800;font-size:19px;color:#fff;background:linear-gradient(140deg,#0b6bcb,#7c5cd6);
+  box-shadow:0 0 0 7px #fff,0 12px 26px rgba(11,107,203,.32);animation:stepPulse 3.8s ease-in-out infinite}
+.step:nth-child(2) .step-num{animation-delay:.6s}.step:nth-child(3) .step-num{animation-delay:1.2s}.step:nth-child(4) .step-num{animation-delay:1.8s}
+@keyframes stepPulse{0%,100%{box-shadow:0 0 0 7px #fff,0 10px 22px rgba(11,107,203,.26)}50%{box-shadow:0 0 0 7px #fff,0 14px 34px rgba(11,107,203,.5)}}
+.step h3{font-size:17.5px;margin-bottom:7px}
+.step p{color:var(--soft);font-size:14.5px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.shield-box{display:grid;place-items:center;padding:46px 20px;border-radius:24px;position:relative;overflow:hidden;background:linear-gradient(160deg,#eef5ff,#f3efff);border:1px solid var(--line)}
+.shield-box::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 62%,rgba(8,145,178,.5) 76%,rgba(124,92,214,.5) 88%,transparent 100%);
+  -webkit-mask:radial-gradient(closest-side,transparent 68%,#000 69%,#000 72%,transparent 73%);
+  mask:radial-gradient(closest-side,transparent 68%,#000 69%,#000 72%,transparent 73%);animation:spin 10s linear infinite}
+.shield-box::after{content:"";position:absolute;width:252px;height:252px;border-radius:50%;pointer-events:none;border:1.5px dashed rgba(124,92,214,.45);animation:spin 24s linear infinite reverse}
+.shield-box svg{width:min(205px,60%);position:relative;z-index:1;animation:floaty 7s ease-in-out infinite;filter:drop-shadow(0 18px 34px rgba(11,107,203,.28))}
+.check-list{list-style:none;margin-top:20px;display:grid;gap:13px}
+.check-list li{display:flex;gap:12px;color:var(--soft);font-size:15.5px}
+.check-list b{color:var(--ink)}
+.check-ic{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;margin-top:2px;background:linear-gradient(140deg,#0b6bcb,#0891b2)}
+.check-ic svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* categories & skills */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill-col{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:25px 27px;box-shadow:0 4px 18px rgba(16,52,96,.05);transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease}
+.skill-col:hover{border-color:#bcd9fb;box-shadow:var(--shadow);transform:translateY(-4px)}
+.skill-col h3{font-size:17.5px;display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.skill-col h3 .card-ic{width:40px;height:40px;border-radius:11px;margin:0}
+.skill-col h3 .card-ic svg{width:21px;height:21px}
+.skill-col ul{list-style:none;display:grid;gap:2px}
+.skill-col li a{display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:14.5px;font-weight:500;padding:7px 9px;border-radius:8px;min-height:36px}
+.skill-col li a:hover{color:var(--blue);background:var(--bg-blue);text-decoration:none}
+.skill-col li a .arr{opacity:0;transition:opacity .2s,transform .2s}
+.skill-col li a:hover .arr{opacity:1;transform:translateX(3px)}
+/* AI + business bands */
+.band{border-radius:26px;padding:52px 46px;position:relative;overflow:hidden}
+.band-ai{background:linear-gradient(125deg,#084f96,#0b6bcb 52%,#0891b2);color:#fff;box-shadow:0 28px 60px rgba(8,79,150,.30)}
+.band-ai h2{color:#fff;font-size:clamp(27px,3.6vw,40px);font-weight:800;max-width:640px}
+.band-ai p{color:#d7e9fb;max-width:620px;margin-top:15px;font-size:16.5px}
+.band-ai .zig polyline{stroke:#fff}
+.band-ai .ai-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.band-ai .ai-chips span{font-size:13.5px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);border-radius:999px;padding:7px 15px}
+.band-ai .band-ic{position:absolute;right:34px;top:50%;transform:translateY(-50%);opacity:.22;pointer-events:none}
+.band-ai .band-ic svg{width:230px;height:230px;stroke:#fff;fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;animation:floaty 7s ease-in-out infinite}
+.btn-white{background:#fff;color:var(--blue-dark);box-shadow:0 14px 30px rgba(0,0,0,.22)}
+.btn-white:hover{background:#eaf3fe}
+.biz-card{padding:34px 32px}
+.biz-card h3{font-size:21px}
+.biz-card ul{list-style:none;margin-top:16px;display:grid;gap:10px}
+.biz-card li{display:flex;gap:11px;color:var(--soft);font-size:15px}
+.biz-card li b{color:var(--ink)}
+/* CTA band */
+.cta-band{border-radius:26px;padding:56px 42px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(125deg,#e8f2fe,#f1ebfe 58%,#e2f4f9);border:1px solid #cfdef5}
+.cta-band h2{font-size:clamp(27px,3.6vw,40px);font-weight:800}
+.cta-band p{color:var(--soft);max-width:620px;margin:15px auto 30px;font-size:16.5px}
+.cta-band .zig{margin:16px auto 0}
+.cta-band .btn{min-height:56px;padding:15px 32px;font-size:16.5px;border-radius:14px}
+/* inner pages */
+.page-head{padding:56px 0 8px}
+.crumbs{font-size:13.5px;color:var(--faint);margin-bottom:16px}
+.crumbs a{color:var(--soft)}
+.page-head h1{font-size:clamp(32px,4.4vw,48px);font-weight:800;max-width:840px}
+.page-head .lead{color:var(--soft);font-size:17.5px;max-width:770px;margin-top:16px}
+.prose{max-width:790px}
+.prose h2{font-size:25px;font-weight:800;margin:38px 0 12px}
+.prose h3{font-size:19px;font-weight:800;margin:26px 0 8px}
+.prose p{color:#33465f;margin-bottom:15px;font-size:16.5px}
+.prose ul{margin:0 0 18px 20px;color:#33465f}
+.prose li{margin-bottom:8px}
+.updated{color:var(--faint);font-size:14px;margin-top:10px}
+.faq-item{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:13px;overflow:hidden;box-shadow:0 3px 14px rgba(16,52,96,.04)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;background:none;border:0;color:var(--ink);
+  font-family:Manrope,sans-serif;font-weight:800;font-size:16.5px;padding:19px 22px;cursor:pointer;min-height:58px}
+.faq-q:hover{color:var(--blue)}
+.faq-q .pm{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e3f0fd;border:1px solid #bcd9fb;color:var(--blue-dark);font-size:18px;transition:transform .3s}
+.faq-item.open .pm{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 22px 20px;color:var(--soft);font-size:15.5px}
+.faq-item.open .faq-a{display:block}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:33px;box-shadow:var(--shadow)}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:700;font-size:14.5px;margin-bottom:8px;color:var(--ink)}
+.field input,.field select,.field textarea{width:100%;background:#fbfdff;border:1.5px solid var(--line-strong);border-radius:12px;color:var(--ink);font-family:inherit;font-size:15.5px;padding:13px 15px;min-height:50px}
+.field textarea{min-height:130px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(11,107,203,.14)}
+.form-note{color:var(--faint);font-size:13.5px;margin-top:14px}
+.contact-card{display:flex;gap:16px;align-items:flex-start}
+.contact-card h3{margin-bottom:4px}
+.big-link{font-family:Manrope,sans-serif;font-weight:800;font-size:18px;color:var(--ink);word-break:break-all}
+.big-link:hover{color:var(--blue);text-decoration:none}
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:74px;background:var(--bg-soft)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:38px;padding:56px 0 40px}
+.foot-grid p{color:var(--soft);font-size:14.5px;margin-top:14px;max-width:320px}
+.foot-grid h4{font-size:15px;font-weight:800;margin-bottom:16px}
+.foot-grid ul{list-style:none;display:grid;gap:4px}
+.foot-grid ul a{color:var(--soft);font-size:14.5px;display:inline-block;padding:5px 0;min-height:32px}
+.foot-grid ul a:hover{color:var(--blue);text-decoration:none}
+.foot-bottom{border-top:1px solid var(--line);padding:20px 0 calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--soft);font-size:13.5px}
+.cookie{position:fixed;left:16px;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:80;max-width:440px;background:#fff;border:1px solid var(--line-strong);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow-lg);display:none}
+.cookie.show{display:block}
+.cookie p{color:var(--soft);font-size:14.5px;margin-bottom:15px}
+.cookie-btns{display:flex;flex-wrap:wrap;gap:11px}
+.cookie .btn{min-height:44px;padding:10px 20px;font-size:14px}
+/* reveal + tilt */
+.reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.16,.84,.3,1),border-color .3s ease,box-shadow .3s ease}
+.reveal:not(a):not(.in){opacity:0;transform:translateY(32px)}
+.reveal.in{opacity:1;transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(0)}
+a.reveal.in{animation:riseIn .85s cubic-bezier(.16,.84,.3,1) both}
+a.reveal.settled{animation:none}
+@keyframes riseIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(0)}}
+.card.tilting,.show-card.tilting{transition:transform .12s ease-out,border-color .3s ease,box-shadow .3s ease;will-change:transform}
+/* responsive */
+@media(max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:42px}
+  .stage{min-height:440px;max-width:560px;margin:0 auto;width:100%}
+  .grid-3,.skills-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .trust{grid-template-columns:repeat(2,1fr)}
+  .trust>div:nth-child(3){border-left:0}
+  .trust>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .flow{grid-template-columns:repeat(2,1fr);gap:34px 18px}
+  .flow::before,.flow::after{display:none}
+  .split{grid-template-columns:1fr;gap:34px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .band-ai .band-ic{display:none}
+}
+@media(max-width:760px){
+  nav.main,.nav-cta{display:none}
+  .burger{display:grid}
+  .hero{padding:44px 0 42px}
+  section.block{padding:50px 0}
+  .grid-3,.grid-2,.grid-4,.skills-grid{grid-template-columns:1fr}
+  .trust{grid-template-columns:1fr}
+  .trust>div+div{border-left:0;border-top:1px solid var(--line)}
+  .flow{grid-template-columns:1fr}
+  .searchbar{flex-direction:column;border-radius:16px;padding:10px}
+  .searchbar input{padding:12px 10px;min-height:46px}
+  .searchbar button{justify-content:center}
+  .hero-ctas .btn{flex:1 1 100%}
+  .fc1{left:-2px}.fc2{right:-2px}
+  .stage{min-height:410px}
+  #hero3d{inset:-3% -2%;width:104%;height:106%}
+  .fc3{top:0;right:0}.fc4{bottom:2%;left:0}
+  .band{padding:40px 24px}
+  .cta-band{padding:42px 22px}
+  .form-card{padding:25px 20px}
+  .foot-grid{grid-template-columns:1fr;gap:28px;padding:44px 0 30px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal,.reveal:not(.in){opacity:1!important;transform:none!important}
+  #hero3d{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="zigGrad" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#0B6BCB"/><stop offset=".55" stop-color="#7C5CD6"/><stop offset="1" stop-color="#0891B2"/>
+</linearGradient></defs></svg>
+<div class="bg-fx" aria-hidden="true"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div><div class="trail trail1"></div><div class="trail trail2"></div><div class="trail trail3"></div></div>
+
+<header class="nav" id="topNav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#/" aria-label="HunarLink home">
+      <span class="logo-mark"><svg viewBox="0 0 30 18"><polyline points="2,13 8,5 14,13 20,5 28,13"/></svg></span>
+      <span>Hunar<span class="grad-text">Link</span></span>
+    </a>
+    <nav class="main" aria-label="Main navigation" id="mainNav">
+      <a href="#/" data-route="home">Home</a>
+      <a href="#/services" data-route="services">Services</a>
+      <a href="#/blog" data-route="blog">Blog</a>
+      <a href="#/about" data-route="about">About</a>
+      <a href="#/faq" data-route="faq">FAQ</a>
+      <a href="#/contact" data-route="contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="https://wa.me/923058545286?text=Hello!%20I%20would%20like%20to%20post%20my%20project%20on%20HunarLink.%20Here%20are%20the%20details%3A%20" target="_blank" rel="noopener">Post a Project <span class="arr">→</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="#/">Home</a><a href="#/services">Services</a><a href="#/blog">Blog</a>
+    <a href="#/about">About</a><a href="#/faq">FAQ</a><a href="#/contact">Contact</a>
+    <a href="https://wa.me/923058545286?text=Hello!%20I%20would%20like%20to%20post%20my%20project." target="_blank" rel="noopener">Post a Project (WhatsApp)</a>
+  </nav>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#/"><span class="logo-mark"><svg viewBox="0 0 30 18"><polyline points="2,13 8,5 14,13 20,5 28,13"/></svg></span><span>Hunar<span class="grad-text">Link</span></span></a>
+        <p>The website that connects clients and freelancers. Find the skill here, get the work done here — in clear, simple English.</p>
+      </div>
+      <div><h4>Services</h4><ul id="footServices"></ul></div>
+      <div><h4>Website</h4><ul>
+        <li><a href="#/about">About Us</a></li>
+        <li><a href="#/blog">Blog / Guides</a></li>
+        <li><a href="#/faq">FAQ</a></li>
+        <li><a href="#/contact">Contact Us</a></li>
+      </ul></div>
+      <div><h4>Policies</h4><ul>
+        <li><a href="#/privacy">Privacy Policy</a></li>
+        <li><a href="#/terms">Terms of Service</a></li>
+        <li><a href="#/cookies">Cookie Policy</a></li>
+        <li><a href="#/disclaimer">Disclaimer</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 HunarLink. All rights reserved.</span>
+      <span><a href="mailto:Khalidaibc2@gmail.com">Khalidaibc2@gmail.com</a> · <a href="https://wa.me/923058545286" target="_blank" rel="noopener">WhatsApp: 0305 8545286</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie" id="cookieBanner" role="dialog" aria-label="Cookie consent">
+  <p><b>Cookie notice:</b> This website uses essential cookies for basic functionality. If ads are running, Google AdSense cookies may also be used. Read the details in our <a href="#/cookies">Cookie Policy</a>.</p>
+  <div class="cookie-btns">
+    <button class="btn btn-primary" id="cookieAll">Accept All</button>
+    <button class="btn btn-ghost" id="cookieEssential">Essential Only</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+var WA = "https://wa.me/923058545286";
+var EMAIL = "Khalidaibc2@gmail.com";
+function waLink(text){ return WA + "?text=" + encodeURIComponent(text); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+var ZIG = '<svg class="zig" viewBox="0 0 120 14" aria-hidden="true"><polyline points="2,11 17,3 32,11 47,3 62,11 77,3 92,11 118,3"/></svg>';
+var ICONS = {
+  video:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="M16 10.5 21 7v10l-5-3.5"/><path d="M8.5 9.5v5l4.5-2.5z"/></svg>',
+  photo:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg>',
+  ai:'<svg viewBox="0 0 24 24"><path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
+  design:'<svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>',
+  web:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 8h18M8 21h8M12 18v3"/><path d="M9.5 11.5 7.5 13l2 1.5M14.5 11.5l2 1.5-2 1.5"/></svg>',
+  marketing:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/><path d="M4 6l6-3 5 4 5-4"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>',
+  mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>',
+  chat:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 9.5c.4 2.4 2.1 4.1 4.5 4.5l1.3-1.3 2.7 1.3c-.3 1.5-1.6 2.6-3.1 2.6C9.6 16.6 6.4 13.4 6.4 8.6c0-1.5 1.1-2.8 2.6-3.1l1.3 2.7z" transform="scale(.94) translate(.8,.8)"/></svg>'
+};
+
+var SERVICES = [
+{slug:"video-editing",icon:"video",name:"Video Editing",tagline:"Clean, polished editing for YouTube, Reels and Shorts",
+intro:"Turning raw footage into a video worth watching is the real skill. Our Video Editing service can cover everything — cuts, zooms, captions, background music, audio cleanup and even the thumbnail. Whether your channel is new or established, good editing keeps viewers watching to the end, and that watch time is what grows a channel.",
+includes:["Long-form videos (YouTube) and short-form (Reels, Shorts, TikTok)","Bad takes and silent gaps removed for a tight, fast flow","Captions and subtitles with highlighted keywords","Background music and sound effects mixed at the right levels","Colour correction so your video looks clean and professional","Thumbnail design, separately or as part of a package"],
+process:[["Send your footage","Share your raw files and a reference video link so the editor understands your style."],["First cut","The editor prepares the first version and you share your notes."],["Polish","Captions, music and colour are added to give it the final shape."],["Delivery","You receive an upload-ready file, with title and description suggestions if included in your package."]],
+priceNote:"Pricing depends on the length of the video and the complexity of the edit. Shorts usually cost less than long videos, and a monthly package brings the per-video cost down. Send your video details on WhatsApp and the price and timeline will be agreed right there.",
+faqs:[["Will the editor match the style of my previous videos?","Yes. With a reference link, the editor can match your channel style — fonts, colours and pace."],["How do I send my files?","Send a Google Drive or WeTransfer link on WhatsApp. That is the easiest way to share large files."]]},
+{slug:"photo-editing",icon:"photo",name:"Photo Editing",tagline:"Natural, clean and professional photos",
+intro:"A good photo does half the selling on its own. Photo Editing covers colour correction, fixing the light, cleaning up backgrounds and making product photos shop-ready. The goal is never to change a face — it is to show the photo as it really was, only cleaner and more appealing.",
+includes:["Colour correction with natural skin tones","Product photos: background cleanup and natural shadows","Restoration of old or faded photos","Sizing and cropping for social media","Batch editing — many photos at once","Original quality preserved, no heavy filters"],
+process:[["Send your photos","Send the original files, not screenshots, so the quality stays intact."],["Sample","One photo is edited first as a sample."],["Batch","Once you approve it, the rest are edited in the same style."],["Delivery","You receive high-resolution files, ready for both print and web."]],
+priceNote:"Pricing is per photo or per batch — the more photos, the lower the per-photo rate. Tell us the number of photos on WhatsApp and you will get the rate right away.",
+faqs:[["Will faces be changed?","No. A good editor preserves identity and natural texture, and only fixes the light and colour."],["How many photos can be done at once?","Dozens of photos can be handled in a batch. Just state the quantity clearly when you get in touch."]]},
+{slug:"ai-videos",icon:"ai",name:"AI Videos",tagline:"Short, fast and memorable AI video ads for your product",
+intro:"Today, customers watch a video first and buy second. Our AI Videos service creates a 15 to 60 second video for your product or service, ready for Facebook, Instagram, TikTok and YouTube Shorts. Script, voice, scenes and captions all come in one package, so you never have to chase different people for each part.",
+includes:["A short script and hook built around your product (attention in the first 3 seconds)","AI scenes or edited product footage — both options available","Voice-over in Urdu or English","Captions and subtitles that make sense even on mute","Both vertical (9:16) and square (1:1) sizes","One revision round so the final video matches your taste"],
+process:[["Brief","You share your product photo, price and key selling point, and the script outline is built around them."],["Script approval","You see and approve the script before production starts, so no major changes are needed later."],["Production","Scenes, voice and music come together into the first draft."],["Delivery","The final video arrives in all sizes, with caption and hashtag suggestions included."]],
+priceNote:"The price of a short ad usually depends on its length and number of scenes. Share your budget and product on WhatsApp, and a package will be built within that range.",
+faqs:[["Do I need to appear on camera?","No. The whole video can be made from AI scenes and product photos. If you prefer, you can also provide your own footage."],["How many days will the video take?","The first draft usually arrives within 2 to 4 days. Confirm the timeline before work begins."]]},
+{slug:"graphic-design",icon:"design",name:"Graphic Design",tagline:"Logos, thumbnails and posters that make an instant impression",
+intro:"Design is the first thing a customer sees. A clean logo, a readable thumbnail and an organised poster make your work look professional. This service covers everything from brand identity to social media posts, sized correctly for both print and screen.",
+includes:["Logo design with multiple concepts","YouTube thumbnails that earn the click","Social media posts, banners and ad creatives","Business cards, flyers and posters (print-ready)","Guidance on brand colours and fonts","Source files (AI/PSD) when included in the package"],
+process:[["Brief","Share your business name, colour preferences and example designs you like."],["Concepts","The designer presents 2 to 3 different concepts."],["Revision","Your chosen concept is refined following your feedback."],["Files","You receive PNG and JPG files, plus the source file if agreed."]],
+priceNote:"A single thumbnail and a full brand identity are priced very differently. When you get in touch, state clearly what you need and how many designs, so you get an accurate price.",
+faqs:[["How many revisions are included?","Usually 2 revisions are included. Confirm this when agreeing the package."],["Will the design be mine to use?","After payment, the final design is yours to use. If you need the source file, agree that upfront."]]},
+{slug:"website-development",icon:"web",name:"Website Development",tagline:"A business website that loads fast, even on a phone",
+intro:"Today every customer checks Google first. A clean, fast, mobile-friendly website builds trust in your business and brings in WhatsApp orders. This service covers everything from a landing page to a complete business website or online store, explained in plain words — no technical confusion.",
+includes:["Business website: Home, Services, About and Contact pages","Mobile-first design that looks right on every screen","WhatsApp chat button and contact form","Basic SEO setup so you can be found on Google","Online store (products, cart, order form) if you need one","Guidance on small changes after launch"],
+process:[["Requirements","We discuss your business, the pages you need and example websites you like."],["Design","You see the home page design first."],["Build","All pages, forms and buttons are built and connected."],["Launch","Your website goes live and you are shown how to run it."]],
+priceNote:"A one-page landing site and a complete store are priced differently. Domain and hosting costs are usually separate — ask about them upfront.",
+faqs:[["What are a domain and hosting?","A domain is your website name (for example yourshop.com) and hosting is the place where the website lives. Help is available to set up both."],["Will I be able to change the text myself?","If you wish, the website can be built so you can easily change text and photos yourself. Agree this at the start."]]},
+{slug:"digital-marketing",icon:"marketing",name:"Digital Marketing",tagline:"Posts, ads and growth — without the guesswork",
+intro:"Simply posting is not marketing. Digital Marketing runs a content calendar, captions, hashtags and ad campaigns for your page, with a weekly report on what worked and what did not. For a small business, it is the cheapest and fastest way to reach new customers.",
+includes:["A full month of content calendar","Captions for posts and reels in Urdu or English","Facebook and Instagram ad setup with audience targeting","Cleanup of your page profile, cover and highlights","Weekly report: reach, clicks and messages","Guidance on replying to comments and inbox messages"],
+process:[["Audit","First, the current state of your page is reviewed — what is working and what is not."],["Plan","A plan is made for content topics and ad budget."],["Execution","Posts are scheduled and ads go live."],["Report","Every week you get a report with real numbers, so decisions are never based on guesswork."]],
+priceNote:"The ad budget and the service fee are separate. Do not mix the two — when you get in touch, ask clearly what the fee includes.",
+faqs:[["What budget can I start ads with?","A small test can start with just a few hundred rupees a day. Test first, then spend more on what works."],["Is there a guarantee of followers?","Beware of anyone who guarantees that. In real marketing, results come from time and content, not magic."]]}
+];
+
+var ARTICLES = [
+{slug:"freelancing-starter-guide",title:"Starting freelancing: where will your first client come from?",category:"Freelancing Guide",read:6,
+excerpt:"You have the skill but no client? This guide explains where the first job comes from, how to build a profile, and what your first price should be.",
+sections:[
+["One skill first, everything else later",["The most common mistake is listing five services at once: video editing, design, writing, everything. Clients want someone who is genuinely good at one thing. Pick one skill, make 10 to 15 strong samples in it, and show only that on your profile. Expand your services once the first clients arrive.","Do not wait for a client to make samples. Re-edit a video from a channel you like, design a poster for a local shop on your own, or edit your own photos and show the before-and-after difference. These samples are your identity."]],
+["A profile that stops the client",["A profile needs three things: a clear title (for example, 'YouTube Video Editor — Captions and Thumbnails'), work samples, and a plain statement of what you can do for the client. Writing 'I am hardworking' wins no work; writing 'I will edit your 10-minute video with captions within 2 days' does.","Add your city and contact number too. Many clients want a quick WhatsApp chat before they feel confident. An incomplete profile simply gets skipped."]],
+["What should your first price be?",["Do your first 2 or 3 jobs at a fair price, not for free. Free work is rarely valued and often earns no review either. Price by estimating the hours the job will take and applying your hourly rate. The rate starts low and rises with every good review.","Always ask for a review after each job. After three good reviews, your profile starts speaking for itself and replies to proposals come much more easily."]],
+["A daily routine",["Success in freelancing comes from a small daily routine: check new jobs in the morning, send 3 to 5 good proposals, and remind past clients now and then that you are available. Nothing happens in one day, but 30 days of this routine will bring your first client."]]]},
+{slug:"how-to-write-a-proposal",title:"How to write a proposal that makes clients reply",category:"Freelancing Guide",read:5,
+excerpt:"Nobody reads a copy-paste proposal. This article shows how to write a 6 to 8 line proposal that speaks directly to the client's problem.",
+sections:[
+["The first line is everything",["Clients receive dozens of proposals and judge each by its first line. One that opens with 'Dear Sir, I am expert' dies right there. Mention the client work instead: 'I watched your cooking channel videos — adding captions will lift your watch time, and I can do that for you.'","That one line tells the client you actually looked at their work, and that is what sets you apart from everyone else."]],
+["The structure of a proposal",["A good proposal has four parts: the client's problem in your own words, your solution in two lines, proof — similar past work or a sample link — and finally a clear price and timeline. Clients do not read anything longer than that.","Always state your price clearly. Writing 'it depends on your budget' makes it look like you do not know yourself. A clear price and a clear timeline build trust, even if the price is a little higher."]],
+["Common mistakes",["Sending the same copy-paste text to every job, praising yourself endlessly, and ignoring the client's question — these are the three most common mistakes. Read the job description carefully; if the client stated a specific requirement, answer it in your proposal.","End with a question, such as 'Would you like me to make a sample first?' A question gives the client a reason to reply, and the reply is where the conversation begins."]]]},
+{slug:"client-freelancer-hire-guide",title:"A client guide: how to hire the right freelancer",category:"Client Guide",read:5,
+excerpt:"A wrong hire wastes both time and money. From describing the job to making payment, here is what to check at every step — a clear and simple guide.",
+sections:[
+["Describe the job clearly",["A good brief has four things: what the job is, what will be delivered, the deadline, and the budget. The clearer the brief, the better the match. Saying 'I need a video edited' attracts everyone; saying 'a 10-minute YouTube video with captions, within 3 days' attracts only those who can actually do it.","Hiding your budget helps no one. Stating it filters out people whose price is outside your range, and saves your time."]],
+["How to judge a freelancer",["The cheapest option is rarely the best. Check whether the freelancer understood your job or sent a copy-paste reply. Look at samples, read past reviews, and ask a question or two in chat to judge their speed and tone. Someone who communicates clearly usually works clearly too.","Before a big job, assign a small test: one thumbnail, one short video, one page. A small job reveals both quality and punctuality."]],
+["Payment and delivery",["Before work starts, agree the price, deadline and number of revisions in writing in the chat. For larger amounts, pay in stages: some in advance, the rest on delivery. Always leave a review after receiving the final files — your review helps the next client and rewards a good freelancer."]]]},
+{slug:"earning-from-video-editing",title:"Earning from video editing: from skill to first client",category:"Skill Guide",read:6,
+excerpt:"Every YouTuber needs an editor. This article explains how to learn editing, land your first client, and raise your rate.",
+sections:[
+["Why is editing in demand?",["Thousands of new videos are uploaded every day, and every creator needs an editor who saves them time. Short-form video — Reels, Shorts, TikTok — has pushed demand even higher, because a single creator needs several videos a week. That is why video editing is one of the fastest-starting skills for new freelancers."]],
+["Where should you start learning?",["Start with one tool — CapCut on a phone, Premiere Pro or DaVinci Resolve on a computer. Learn three things first: clean cuts, captions, and music mixing. Master those and you are ready to sell. Effects and transitions come later; clients ask for a clean, fast video first.","Make samples while you learn. Edit any raw video and show the before-and-after difference. Clients do not ask for degrees — they ask for samples."]],
+["How does your rate grow?",["Start with per-video pricing, then offer a monthly package — for example, 4 videos a week for a fixed amount. Packages make life easier for the client and your income steadier. Collect a review from every happy client and use it in your next proposal.","Build a specialism too: only cooking channels, only podcast clips, or only product ads. A specialist editor charges more than a generalist, because the client feels this person understands my kind of work."]]]},
+{slug:"avoid-online-scams",title:"How to avoid scams in online work: for clients and freelancers",category:"Safety Guide",read:5,
+excerpt:"Advance payments, fake screenshots and 'send money first' traps — the common scams of online work and the simple rules that protect you.",
+sections:[
+["Risks for freelancers",["The most common trap: a client asks you to send a registration or security fee before the work starts. A real client never asks a freelancer for money. The second trap is the fake payment screenshot — always check the amount in your own account, never trust a screenshot.","For a big job, agree payment in stages and start once the first part arrives. Send final files only when the agreed amount is received; a watermarked preview can go first."]],
+["Risks for clients",["Be careful with a freelancer who demands the full amount in advance and avoids showing samples. Give a small test job first, then a bigger one. Always keep the conversation in writing so there is a record; if someone insists on settling everything by call and avoids writing, ask why.","A suspiciously low price is also a warning sign. If everyone charges Rs 10,000 for a job, the person promising it for Rs 1,000 will either not deliver or hand over copy-paste work."]],
+["Golden rules",["Agree everything in writing: price, deadline, and what will be delivered. Keep proof of every payment. And remember — a deal that looks too good is usually not real. A little patience and a little checking save money on both sides."]]]},
+{slug:"ai-tools-freelancer-2026",title:"The freelancer in the age of AI tools: enemy or friend?",category:"Skill Guide",read:5,
+excerpt:"AI has changed the work, not ended it. Which skills still sell, and how to turn AI into your assistant — straight talk.",
+sections:[
+["What has changed?",["AI now adds captions by itself, cleans backgrounds by itself and writes the first draft by itself. That means purely mechanical, button-pressing work has become cheap. But work that needs judgement and taste — which cut will land, which line will stop the client, what looks right in a design — still belongs to humans."]],
+["Make AI your assistant",["A smart freelancer does not fight AI — they put it to work. Captions from AI, the first script outline from AI, photo cleanup from AI — and their own time goes where taste and experience matter. The same job takes half the time and earns a better price, because clients want results, not a story about effort.","Tell the client clearly that you use AI tools and that final quality is your responsibility. Transparency builds trust."]],
+["Skills for the time ahead",["Video ads, short-form content, AI scenes with voice-over, and complete packages for small businesses — demand for this work is growing. Mastery of one skill combined with the speed of AI is the modern freelancer's greatest strength."]]]}
+];
+
+var FAQS = [
+["What is this website?","HunarLink connects clients and freelancers. Here you will find details of video editing, AI videos, graphic design, photo editing, website development and digital marketing services, along with guides and contact information. Whether you want work done or want to join as a freelancer, contact happens over WhatsApp or email."],
+["I want work done — where do I start?","Open the service you need on the Services page, read the details, then tap the WhatsApp button and send your job description. Price, deadline and delivery are agreed in writing in that same chat."],
+["Does it cost anything to get in touch?","No. Getting in touch and asking for a price is completely free. You only pay for work you agree to have done."],
+["How do I join as a freelancer?","Send your name, skill, city, rate and work samples on WhatsApp or email. If your skill matches our categories, you will be contacted when a client needs it."],
+["How does payment work?","Payment is agreed directly between client and freelancer — bank transfer, Easypaisa, JazzCash, or whatever suits both. The website does not take payments, so always agree in writing and keep your proof."],
+["Why are prices not listed upfront?","Every job is different: a 30-second video and a 15-minute video cannot cost the same. Prices are therefore quoted after seeing the job details, so you get an accurate, clear rate — not a guess."],
+["How many days will my job take?","It depends on the service and the size of the job. A short video or design is usually ready in 2 to 4 days. The deadline is confirmed in writing in the chat before work begins."],
+["Can I be both a client and a freelancer?","Absolutely. You can get your own work done and also join as a freelancer by sending samples of your skill."],
+["Who can see my information?","Information you send on WhatsApp or email is used only for contact and for the work itself. Details are in the Privacy Policy."],
+["How do I get in touch if there is a problem?","The Contact page lists our WhatsApp number and email. Send your name and describe the problem clearly so we can reply."]
+];
+
+var ABOUT = [
+["What we do",["HunarLink is built on a simple idea: Pakistan has thousands of skilled people who need work, and thousands of small businesses that need video, design, website and marketing work done — but the two sides cannot find each other. We have taken down the wall between them.","Here you will find full details of six service categories — video editing, photo editing, AI videos, graphic design, website development and digital marketing — along with freelancing guides that help both clients and freelancers. To get started, a single WhatsApp message is enough."]],
+["Our principle",["Clear talk, clear pricing. We want every job described plainly, price and deadline agreed in writing beforehand, and no false promises made. That is why the website also publishes safety guides and freelancing advice, so even a newcomer can move forward without being scammed.","Using clear, simple English is part of the same principle: say it in words everyone understands."]],
+["Who is this place for?",["For freelance video editors, graphic designers, photo editors, website builders, social media managers and AI video creators. And for the shopkeepers, YouTubers and small businesses who need this work done but cannot find someone they trust.","Whether you are looking for your first client or your first freelancer — it starts here."]]];
+
+var POLICIES = {
+privacy:{title:"Privacy Policy",updated:"22 December 2026",sections:[
+["What information we collect",["This website is primarily informational: creating an account or submitting data through a form is not required. When you contact us on WhatsApp or email, your name, number or email address and your message reach us so we can reply and agree the work.","The Contact page form opens your own WhatsApp or email app; the message is sent directly by you and is not stored on the website."]],
+["How information is used",["Your information is used only to answer your questions, agree the details of the work and complete delivery. We do not sell your personal information to any third party, nor use it for any other purpose without your permission."]],
+["Cookies and ads",["This website may display ads through Google AdSense. Google and its partners may use cookies to show ads based on your previous visits. You can disable cookies in your browser settings, and personalised ads can be turned off in Google Ads Settings.","Third-party advertising networks may also use cookies. Their privacy policies can be read on their own websites. More detail is available in our Cookie Policy."]],
+["Your rights",["If you would like the information you shared while contacting us to be deleted, reach out through the Contact page. We will act on your request within a reasonable time, except for information we are legally required to keep."]],
+["Changes",["This policy may be improved over time. When it changes, the new date will be shown on this page. Continuing to use the website counts as acceptance of the updated policy."]]]},
+terms:{title:"Terms of Service",updated:"22 December 2026",sections:[
+["Purpose of the website",["HunarLink is a platform for connecting and guiding clients and freelancers. The work, price, deadline and payment are agreed between the client and the freelancer, who are responsible for them."]],
+["User responsibilities",["Information you provide when contacting us must be accurate. Using someone else's identity, sending fake samples, or presenting other people's work as your own is prohibited.","Requesting illegal work, or any service that breaks the law, is strictly prohibited. Contact may be ended over such a request."]],
+["Payments and disputes",["All payment matters take place between users. We do not guarantee any payment and are not responsible for losses arising from dealings between users. That is why you should agree everything in writing and keep proof of payment, as explained in our safety guide."]],
+["Content",["Blog articles and guides are for general information. Copying the website content — text, design and guides — and publishing it elsewhere without permission is prohibited."]],
+["Limitation of liability",["The website is provided on an 'as is' basis. We do not guarantee that it will run without interruption at all times, or that every user will necessarily find work or a client. To the extent permitted by law, we are not liable for any loss arising from use of the website."]],
+["Changes",["These terms may change over time. Changes will be published on this page, and continuing to use the website counts as acceptance of the new terms."]]]},
+cookies:{title:"Cookie Policy",updated:"22 December 2026",sections:[
+["What are cookies?",["Cookies are small text files that a website stores in your browser so your preferences are remembered and the website works properly. They do not personally identify you."]],
+["Which cookies we use",["Essential cookies: these are required for the basic operation of the website. Without them, some parts will not work correctly.","Advertising cookies: if Google AdSense ads run on this website, Google and its partners may use cookies to show ads based on your previous visits. These cookies are only used when ads are active, and you can disable them as described below."]],
+["Your control",["On your first visit you are given a cookie consent choice: accept all cookies, or keep only the essential ones.","You can also disable or delete cookies at any time in your browser settings. To turn off Google personalised ads, use Google Ads Settings (adssettings.google.com). Disabling cookies may affect parts of the website."]],
+["Third-party cookies",["Advertising networks and external services may use their own cookies, governed by their own privacy and cookie policies. We are not responsible for those policies, but we aim to work only with well-known and trustworthy services."]],
+["Changes and contact",["This policy may be improved over time; when it changes, the new date will be shown on this page. If you have any question about cookies, contact us through the Contact page."]]]},
+disclaimer:{title:"Disclaimer",updated:"22 December 2026",sections:[
+["General information",["The blog articles, guides and service descriptions on this website are for general information and guidance only. They are not a substitute for professional advice. Before making any decision, do your own research based on your situation."]],
+["No guarantee of earnings",["Earnings in freelancing depend on skill, effort, time and the market. The examples and suggestions on this website do not guarantee any particular income. Results vary from person to person."]],
+["Dealings between users",["Responsibility for work, payments and promises between clients and freelancers rests with them. The website is only a means of connection and guidance. The actions of any user are not the responsibility of the website."]],
+["External links",["The website may occasionally link to external websites. Their content and policies are their own responsibility. Satisfy yourself before clicking any link."]]]}
+};
+
+function serviceCard(s,i){
+  return '<a class="card reveal" style="transition-delay:'+(i*70)+'ms" href="#/service/'+s.slug+'">'+
+  '<div class="card-ic">'+ICONS[s.icon]+'</div><h3>'+esc(s.name)+'</h3><p>'+esc(s.tagline)+'</p>'+
+  '<span class="more">View Details <span class="arr">→</span></span></a>';
+}
+function articleCard(a,i){
+  return '<a class="card reveal" style="transition-delay:'+(i*70)+'ms" href="#/article/'+a.slug+'">'+
+  '<div class="meta-row"><span class="tag">'+esc(a.category)+'</span><span class="tag gray">'+a.read+' minute read</span></div>'+
+  '<h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt)+'</p>'+
+  '<span class="more">Read the Full Article <span class="arr">→</span></span></a>';
+}
+function ctaBand(){
+  return '<section class="block"><div class="wrap"><div class="cta-band reveal">'+
+  '<h2>Post your project <span class="grad-text">today</span></h2>'+ZIG+
+  '<p>Start with one message. Send the details of your job — price, deadline and delivery will be agreed clearly in writing. If you are a freelancer, join by sending your skill and samples.</p>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">'+
+  '<a class="btn btn-wa" href="'+waLink("Hello! I would like to get work done through HunarLink. Here are the details: ")+'" target="_blank" rel="noopener">Post a Project — WhatsApp</a>'+
+  '<a class="btn btn-ghost" href="#/services">Browse Services</a></div></div></div></section>';
+}
+function homePage(){
+  var showcase=[
+    ["sv1","video","A 30-second ad video for your product","A short video with script, voice-over and captions that stops customers on Facebook, Instagram and TikTok.","AI Videos"],
+    ["sv2","design","YouTube video plus a thumbnail that earns clicks","Clean editing, captions and a readable thumbnail — for both watch time and clicks on your channel.","Video Editing"],
+    ["sv3","photo","Product photos with a clean background","Bright product photos for your shop and online store, with natural colours and a clean background.","Photo Editing"],
+    ["sv4","web","A business website with a WhatsApp button","A website that loads fast on mobile, where customers order on WhatsApp in one tap.","Website Development"],
+    ["sv5","design","Logo, poster and brand identity","A logo that makes an instant impression and a print-ready poster, in your business colours.","Graphic Design"],
+    ["sv6","marketing","Facebook / Instagram ad campaign","The right audience, a clear budget and a weekly report — growth without guesswork.","Digital Marketing"]
+  ];
+  var showCards=showcase.map(function(c,i){
+    return '<a class="card show-card reveal" style="transition-delay:'+(i*70)+'ms" href="'+waLink("Hello! I would like work like this: "+c[2]+" ("+c[4]+"). Here are the details: ")+'" target="_blank" rel="noopener">'+
+    '<div class="show-visual '+c[0]+'"><span class="big-wrap">'+ICONS[c[1]].replace("<svg",'<svg class="big"')+'</span>'+
+    '<svg class="zigline" viewBox="0 0 86 11" aria-hidden="true"><polyline points="2,8 14,3 26,8 38,3 50,8 62,3 84,8"/></svg></div>'+
+    '<div class="show-body"><div class="meta-row"><span class="tag">'+c[4]+'</span></div><h3>'+c[2]+'</h3><p>'+c[3]+'</p>'+
+    '<span class="show-cta">I want work like this <span class="arr">→</span></span></div></a>';
+  }).join("");
+  var benefits=[
+    ["check","Best Talent","Skilled freelancers in every category — check samples and rates before work begins, and hire with confidence."],
+    ["chat","Fast Proposals","Send your project on WhatsApp and get a direct reply. No long registration, no waiting."],
+    ["design","Quality Work","Draft, revision and final delivery — your feedback is part of every step, so the result matches what you imagined."],
+    ["video","Be in Control","Every update comes to your chat: how far the work has come, when it will arrive, what changed — all in front of you."]
+  ];
+  var benefitCards=benefits.map(function(b,i){
+    return '<div class="card benefit reveal" style="transition-delay:'+(i*80)+'ms"><div class="card-ic">'+ICONS[b[0]]+'</div><h3>'+b[1]+'</h3><p>'+b[2]+'</p></div>';
+  }).join("");
+  var steps=[
+    ["Post Your Job","Send your job details on WhatsApp or email — what you need, when you need it, and your budget. Getting in touch is completely free."],
+    ["Choose Freelancers","Review samples, rates and timelines, then choose the right person for your job. You can start with a small test job."],
+    ["Pay Safely","Price and deadline are agreed in writing first. Pay larger amounts in stages, the rest after delivery — always with proof."],
+    ["We're Here to Help","Questions or problems? Reach us on WhatsApp at 0305 8545286 or by email. Our guides and FAQ are always available too."]
+  ];
+  var flow=steps.map(function(s,i){return '<div class="step reveal" style="transition-delay:'+(i*100)+'ms"><div class="step-num">'+(i+1)+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>';}).join("");
+  var skills={
+    "video-editing":["YouTube Video Editing","Reels & Shorts Editing","Captions / Subtitles","Thumbnail Design","Color Correction","Podcast Clips"],
+    "photo-editing":["Product Photo Editing","Background Removal","Color Correction","Batch Photo Editing","Social Media Crops","Old Photo Restoration"],
+    "ai-videos":["AI Ad Videos","AI Voice-over","Product Video Ads","Script & Hook Writing","Vertical (9:16) Ads","Captions & Subtitles"],
+    "graphic-design":["Logo Design","YouTube Thumbnails","Social Media Posts","Poster / Flyer Design","Business Cards","Brand Identity"],
+    "website-development":["Business Websites","Landing Pages","Online Stores","WhatsApp Order Button","Mobile-First Design","Basic SEO Setup"],
+    "digital-marketing":["Facebook Ads","Instagram Ads","Content Calendar","Captions & Hashtags","Page Audit","Weekly Reports"]
+  };
+  var skillCols=SERVICES.map(function(s,i){
+    return '<div class="skill-col reveal" style="transition-delay:'+(i*60)+'ms"><h3><span class="card-ic">'+ICONS[s.icon]+'</span>'+esc(s.name)+'</h3><ul>'+
+    skills[s.slug].map(function(k){return '<li><a href="#/service/'+s.slug+'">'+k+'<span class="arr">→</span></a></li>';}).join("")+'</ul></div>';
+  }).join("");
+  return ''+
+  '<section class="hero"><div class="wrap hero-grid"><div>'+
+    '<span class="eyebrow"><i></i> Clients and Freelancers — One Place</span>'+
+    '<h1>Hire the <span class="grad-text">best freelancer</span> for your work, online.</h1>'+ZIG+
+    '<p class="lead">Video editing, AI videos, graphic design, photo editing, websites and digital marketing — post a project, choose the right specialist, and get your work on time. All in clear, simple English.</p>'+
+    '<ul class="hero-checks">'+
+    '<li><span class="check-ic">'+ICONS.check+'</span>6 service categories, each explained in full</li>'+
+    '<li><span class="check-ic">'+ICONS.check+'</span>Price and deadline agreed in writing first — no surprises</li>'+
+    '<li><span class="check-ic">'+ICONS.check+'</span>Contacting us and asking for a price is completely free</li>'+
+    '<li><span class="check-ic">'+ICONS.check+'</span>Payment in stages, linked to delivery</li></ul>'+
+    '<div class="hero-ctas"><a class="btn btn-primary" href="'+waLink("Hello! I would like to post my project on HunarLink. Here are the job details: ")+'" target="_blank" rel="noopener">Post a Project <span class="arr">→</span></a>'+
+    '<a class="btn btn-ghost" href="'+waLink("Hello! I am a freelancer and I would like to join HunarLink. My skill: ")+'" target="_blank" rel="noopener">Join as a Freelancer</a></div>'+
+    '<form class="searchbar" id="heroSearch" role="search"><input type="search" id="heroSearchInput" placeholder="Search a service — e.g. video editing, logo, website" aria-label="Search services"><button class="btn btn-primary" type="submit">Search</button></form>'+
+    '<div class="hero-chips"><span class="chip"><b>6</b> service categories</span><span class="chip"><b>6</b> free guides</span><span class="chip">Clear, simple English</span><span class="chip">WhatsApp contact</span></div>'+
+  '</div>'+
+  '<div class="stage" id="heroStage" aria-hidden="true">'+
+    '<canvas id="hero3d"></canvas>'+
+    '<div class="orbit"><i></i><i></i><i></i></div>'+
+    '<div class="globe"><svg viewBox="0 0 200 200"><ellipse class="mer" cx="100" cy="100" rx="98" ry="34"/><ellipse class="mer" cx="100" cy="100" rx="98" ry="68"/><ellipse class="mer" cx="100" cy="100" rx="34" ry="98"/><ellipse class="mer" cx="100" cy="100" rx="68" ry="98"/><line class="mer" x1="2" y1="100" x2="198" y2="100"/><line class="mer" x1="100" y1="2" x2="100" y2="198"/></svg></div>'+
+    '<div class="dash"><div class="dash-head"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span>HunarLink Services</span></div>'+
+    '<div class="dash-row"><span class="dash-ic">'+ICONS.video+'</span><span><b>Video Editing</b><small>YouTube · Reels · Shorts</small></span><span class="dash-tag">Available</span></div>'+
+    '<div class="dash-row"><span class="dash-ic">'+ICONS.ai+'</span><span><b>AI Videos</b><small>Ads · Voice-over · Captions</small></span><span class="dash-tag">Available</span></div>'+
+    '<div class="dash-row"><span class="dash-ic">'+ICONS.design+'</span><span><b>Graphic Design</b><small>Logo · Thumbnail · Poster</small></span><span class="dash-tag">Available</span></div>'+
+    '</div>'+
+    '<div class="float-card fc1"><b>Clear Pricing</b><small>Agreed first, then work</small></div>'+
+    '<div class="float-card fc2"><b>WhatsApp Contact</b><small>0305 8545286</small></div>'+
+    '<div class="float-card fc3"><b><span class="pill-dot"></span>Client</b><small>Post a project</small></div>'+
+    '<div class="float-card fc4"><b><span class="pill-dot"></span>Freelancer</b><small>Earn from your skill</small></div>'+
+  '</div></div></section>'+
+
+  '<section class="block" style="padding-top:6px"><div class="wrap">'+
+    '<div class="trust">'+
+    '<div><span class="t-ic">'+ICONS.chat+'</span><span><b>Direct WhatsApp contact</b><small>0305 8545286 — no form confusion, just a direct conversation.</small></span></div>'+
+    '<div><span class="t-ic">'+ICONS.check+'</span><span><b>A clear process</b><small>Price, deadline and delivery agreed in writing first.</small></span></div>'+
+    '<div><span class="t-ic">'+ICONS.mail+'</span><span><b>Email support</b><small>Send details and files to Khalidaibc2@gmail.com.</small></span></div>'+
+    '<div><span class="t-ic">'+ICONS.design+'</span><span><b>Clear policies</b><small><a href="#/privacy">Privacy</a>, <a href="#/terms">Terms</a> and <a href="#/disclaimer">Disclaimer</a>, all out in the open.</small></span></div>'+
+    '</div>'+
+  '</div></section>'+
+
+  '<section class="block" style="padding-top:14px"><div class="wrap">'+
+    '<div class="sec-head reveal"><h2>Whatever you imagined, <span class="grad-text">get it made</span></h2>'+ZIG+
+    '<p>These are the jobs clients most often order. Pick the idea you like and send your details on WhatsApp from that card — price and timeline will be agreed right there.</p></div>'+
+    '<div class="grid grid-3">'+showCards+'</div>'+
+  '</div></section>'+
+
+  '<section class="block alt"><div class="wrap">'+
+    '<div class="sec-head center reveal"><h2>4 benefits of getting work done on <span class="grad-text">HunarLink</span></h2>'+ZIG+
+    '<p>No false promises, no hidden prices — just a clear way of working that is easy for clients and freelancers alike.</p></div>'+
+    '<div class="grid grid-4">'+benefitCards+'</div>'+
+    '<div style="text-align:center;margin-top:36px" class="reveal"><a class="btn btn-primary" href="'+waLink("Hello! I would like to post my project. Details: ")+'" target="_blank" rel="noopener">Get Started — Post a Project <span class="arr">→</span></a></div>'+
+  '</div></section>'+
+
+  '<section class="block"><div class="wrap">'+
+    '<div class="sec-head center reveal"><h2>How does it <span class="grad-text">work?</span></h2>'+ZIG+
+    '<p>Four simple steps — from the first message to final payment, everything is agreed in writing.</p></div>'+
+    '<div class="flow">'+flow+'</div>'+
+  '</div></section>'+
+
+  '<section class="block alt"><div class="wrap">'+
+    '<div class="sec-head reveal"><h2>Categories and <span class="grad-text">skills</span></h2>'+ZIG+
+    '<p>Six categories and the specialist skills inside them. Click any skill to see the full service details, process and answers to common questions.</p></div>'+
+    '<div class="skills-grid">'+skillCols+'</div>'+
+    '<div style="margin-top:30px" class="reveal"><a class="btn btn-ghost" href="#/services">View All Services <span class="arr">→</span></a></div>'+
+  '</div></section>'+
+
+  '<section class="block"><div class="wrap">'+
+    '<div class="band band-ai reveal"><div class="band-ic">'+ICONS.ai+'</div>'+
+    '<span class="eyebrow" style="background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:#fff"><i style="background:#fff"></i> AI Services</span>'+
+    '<h2 style="margin-top:18px">Faster with AI, better with humans</h2>'+ZIG+
+    '<p>AI ad videos for your product, voice-over, captions and short-form content — from script to final video in one package. AI brings the speed; the freelancer takes responsibility for taste and quality.</p>'+
+    '<div class="ai-chips"><span>AI Ad Videos</span><span>Voice-over</span><span>Captions</span><span>Reels & Shorts</span><span>Product Ads</span></div>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;position:relative;z-index:1">'+
+    '<a class="btn btn-white" href="#/service/ai-videos">Explore AI Videos <span class="arr">→</span></a>'+
+    '<a class="btn btn-ghost" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.55)" href="'+waLink("Hello! I would like an AI video made. Product details: ")+'" target="_blank" rel="noopener">Order on WhatsApp</a></div>'+
+    '</div>'+
+  '</div></section>'+
+
+  '<section class="block" style="padding-top:8px"><div class="wrap">'+
+    '<div class="sec-head reveal"><h2>For businesses and <span class="grad-text">freelancers</span> alike</h2>'+ZIG+'</div>'+
+    '<div class="grid grid-2">'+
+    '<div class="card biz-card reveal"><div class="card-ic">'+ICONS.web+'</div><h3>For your business</h3>'+
+    '<p>A shop, a YouTube channel or an online store — get all your digital work done in one place, without chasing different people.</p>'+
+    '<ul><li><span class="check-ic">'+ICONS.check+'</span><span><b>One contact, every service</b> — video, design, websites and ads.</span></li>'+
+    '<li><span class="check-ic">'+ICONS.check+'</span><span><b>Monthly package</b> — weekly videos and posts for a fixed amount.</span></li>'+
+    '<li><span class="check-ic">'+ICONS.check+'</span><span><b>Weekly report</b> — ad and content results in real numbers.</span></li></ul>'+
+    '<div style="margin-top:24px"><a class="btn btn-primary" href="'+waLink("Hello! I would like to get work done for my business through HunarLink. Business details: ")+'" target="_blank" rel="noopener">Post a Business Project</a></div></div>'+
+    '<div class="card biz-card reveal" style="transition-delay:90ms"><div class="card-ic">'+ICONS.marketing+'</div><h3>For freelancers</h3>'+
+    '<p>If you have the skill, clients will follow. Send your samples and start reaching HunarLink clients.</p>'+
+    '<ul><li><span class="check-ic">'+ICONS.check+'</span><span><b>Free to join</b> — send your name, skill, city and samples.</span></li>'+
+    '<li><span class="check-ic">'+ICONS.check+'</span><span><b>Clear dealings</b> — price and deadline agreed in writing first.</span></li>'+
+    '<li><span class="check-ic">'+ICONS.check+'</span><span><b>Free guides</b> — learn about first clients, strong proposals and staying safe.</span></li></ul>'+
+    '<div style="margin-top:24px"><a class="btn btn-ghost" href="'+waLink("Hello! I am a freelancer and I would like to join HunarLink. Name, skill and city: ")+'" target="_blank" rel="noopener">Join as a Freelancer <span class="arr">→</span></a></div></div>'+
+    '</div>'+
+  '</div></section>'+
+
+  '<section class="block alt"><div class="wrap split">'+
+    '<div class="shield-box reveal"><svg viewBox="0 0 200 220" role="img" aria-label="Shield and lock symbol for safe dealings"><defs><linearGradient id="shg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b6bcb"/><stop offset=".55" stop-color="#7c5cd6"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><path d="M100 8 172 34v62c0 52-32 92-72 116C60 188 28 148 28 96V34z" fill="#ffffff" stroke="url(#shg)" stroke-width="5"/><rect x="68" y="98" width="64" height="52" rx="10" fill="none" stroke="url(#shg)" stroke-width="6"/><path d="M80 98V82a20 20 0 0 1 40 0v16" fill="none" stroke="url(#shg)" stroke-width="6"/><circle cx="100" cy="120" r="8" fill="#0891b2"/><rect x="96" y="120" width="8" height="16" rx="4" fill="#0891b2"/></svg></div>'+
+    '<div class="reveal"><h2 style="font-size:clamp(27px,3.4vw,38px);font-weight:800">Trust first, <span class="grad-text">work second</span></h2>'+ZIG+
+    '<p style="color:var(--soft);margin-top:16px;font-size:16.5px">In online work, trust is everything. That is why every dealing on HunarLink follows clear principles:</p>'+
+    '<ul class="check-list">'+
+    '<li><span class="check-ic">'+ICONS.check+'</span><span><b>Everything in writing</b> — price, deadline and delivery are confirmed in the chat.</span></li>'+
+    '<li><span class="check-ic">'+ICONS.check+'</span><span><b>Small test first</b> — a sample or small job before the big one, so quality is proven.</span></li>'+
+    '<li><span class="check-ic">'+ICONS.check+'</span><span><b>Payment in stages</b> — no large advance; payment follows delivery.</span></li>'+
+    '<li><span class="check-ic">'+ICONS.check+'</span><span><b>No false promises</b> — beware of anyone guaranteeing followers or earnings, and read our <a href="#/article/avoid-online-scams">safety guide</a>.</span></li>'+
+    '</ul></div>'+
+  '</div></section>'+
+
+  '<section class="block"><div class="wrap">'+
+    '<div class="sec-head reveal"><h2>Guides and <span class="grad-text">advice</span></h2>'+ZIG+
+    '<p>Starting freelancing, writing a strong proposal, hiring well and avoiding scams — free, in plain language.</p></div>'+
+    '<div class="grid grid-3">'+ARTICLES.slice(0,3).map(articleCard).join("")+'</div>'+
+    '<div style="margin-top:28px" class="reveal"><a class="btn btn-ghost" href="#/blog">View All Guides <span class="arr">→</span></a></div>'+
+  '</div></section>'+ ctaBand();
+}
+
+function servicesPage(query){
+  var list = SERVICES;
+  if(query){
+    var q = query.toLowerCase();
+    list = SERVICES.filter(function(s){ return (s.name+" "+s.tagline+" "+s.intro).toLowerCase().indexOf(q) > -1; });
+  }
+  var cards = list.length ? '<div class="grid grid-3">'+list.map(serviceCard).join("")+'</div>'
+    : '<div class="card reveal in"><h3>Service not found</h3><p>"'+esc(query)+'" did not match any service. Browse all categories below, or tell us what you need on WhatsApp.</p><div style="margin-top:18px"><a class="btn btn-wa" href="'+waLink("Hello! I need someone for this job: "+query)+'" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div>';
+  return '<section class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / Services</nav>'+
+  '<h1>Our <span class="grad-text">Services</span></h1>'+ZIG+
+  '<p class="lead">Six categories, each explained in full: what is included, how the work happens, how pricing is worked out, and answers to common questions.</p></div></section>'+
+  '<section class="block" style="padding-top:34px"><div class="wrap">'+cards+'</div></section>'+ctaBand();
+}
+function servicePage(s){
+  var others = SERVICES.filter(function(x){return x.slug!==s.slug;}).slice(0,3);
+  return '<section class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / <a href="#/services">Services</a> / '+esc(s.name)+'</nav>'+
+  '<div class="card-ic" style="margin-bottom:20px">'+ICONS[s.icon]+'</div>'+
+  '<h1>'+esc(s.name)+'</h1>'+ZIG+'<p class="lead">'+esc(s.tagline)+'</p></div></section>'+
+  '<section class="block" style="padding-top:26px"><div class="wrap"><div class="prose reveal in">'+
+  '<p>'+esc(s.intro)+'</p>'+
+  '<h2>What is included in this service?</h2><ul>'+s.includes.map(function(i){return '<li>'+esc(i)+'</li>';}).join("")+'</ul>'+
+  '<h2>How does it work?</h2>'+s.process.map(function(p,i){return '<h3>'+(i+1)+'. '+esc(p[0])+'</h3><p>'+esc(p[1])+'</p>';}).join("")+
+  '<h2>About pricing</h2><p>'+esc(s.priceNote)+'</p>'+
+  '<h2>Common questions</h2>'+s.faqs.map(function(f){return '<h3>'+esc(f[0])+'</h3><p>'+esc(f[1])+'</p>';}).join("")+
+  '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:34px">'+
+  '<a class="btn btn-wa" href="'+waLink("Hello! I would like the "+s.name+" service. Here are the details of my job: ")+'" target="_blank" rel="noopener">Order '+esc(s.name)+' on WhatsApp</a>'+
+  '<a class="btn btn-ghost" href="mailto:'+EMAIL+'?subject='+encodeURIComponent(s.name+" service enquiry")+'">Send an Email</a></div>'+
+  '</div></div></section>'+
+  '<section class="block" style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><h2>Other <span class="grad-text">Services</span></h2>'+ZIG+'</div>'+
+  '<div class="grid grid-3">'+others.map(serviceCard).join("")+'</div></div></section>';
+}
+function blogPage(){
+  return '<section class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / Blog</nav>'+
+  '<h1>Blog and <span class="grad-text">Guides</span></h1>'+ZIG+
+  '<p class="lead">Freelancer or client — these guides teach you the first step, fair pricing and safe dealing. All in clear, simple English.</p></div></section>'+
+  '<section class="block" style="padding-top:34px"><div class="wrap"><div class="grid grid-3">'+ARTICLES.map(articleCard).join("")+'</div></div></section>'+ctaBand();
+}
+function articlePage(a){
+  var others = ARTICLES.filter(function(x){return x.slug!==a.slug;}).slice(0,3);
+  return '<section class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / <a href="#/blog">Blog</a> / '+esc(a.category)+'</nav>'+
+  '<div class="meta-row"><span class="tag">'+esc(a.category)+'</span><span class="tag gray">'+a.read+' minute read</span></div>'+
+  '<h1>'+esc(a.title)+'</h1>'+ZIG+'<p class="lead">'+esc(a.excerpt)+'</p></div></section>'+
+  '<section class="block" style="padding-top:26px"><div class="wrap"><article class="prose reveal in">'+
+  a.sections.map(function(sec){return '<h2>'+esc(sec[0])+'</h2>'+sec[1].map(function(p){return '<p>'+esc(p)+'</p>';}).join("");}).join("")+
+  '</article></div></section>'+
+  '<section class="block" style="padding-top:0"><div class="wrap"><div class="sec-head reveal"><h2>More <span class="grad-text">Guides</span></h2>'+ZIG+'</div>'+
+  '<div class="grid grid-3">'+others.map(articleCard).join("")+'</div></div></section>'+ctaBand();
+}
+
+function aboutPage(){
+  return '<section class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / About</nav>'+
+  '<h1>About <span class="grad-text">HunarLink</span></h1>'+ZIG+
+  '<p class="lead">The website that connects clients and freelancers — find the skill here, get the work done here.</p></div></section>'+
+  '<section class="block" style="padding-top:26px"><div class="wrap"><div class="prose reveal in">'+
+  ABOUT.map(function(sec){return '<h2>'+esc(sec[0])+'</h2>'+sec[1].map(function(p){return '<p>'+esc(p)+'</p>';}).join("");}).join("")+
+  '</div></div></section>'+ctaBand();
+}
+function faqPage(){
+  return '<section class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / FAQ</nav>'+
+  '<h1>Frequently Asked <span class="grad-text">Questions</span></h1>'+ZIG+
+  '<p class="lead">Clear answers to the questions people ask most. If you cannot find your answer, ask us on WhatsApp.</p></div></section>'+
+  '<section class="block" style="padding-top:34px"><div class="wrap"><div style="max-width:820px">'+
+  FAQS.map(function(f,i){return '<div class="faq-item reveal" style="transition-delay:'+(i*40)+'ms"><button class="faq-q" aria-expanded="false">'+esc(f[0])+'<span class="pm">+</span></button><div class="faq-a">'+esc(f[1])+'</div></div>';}).join("")+
+  '</div></div></section>'+ctaBand();
+}
+function contactPage(){
+  var opts = SERVICES.map(function(s){return '<option value="'+esc(s.name)+'">'+esc(s.name)+'</option>';}).join("");
+  return '<section class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / Contact</nav>'+
+  '<h1>Contact <span class="grad-text">Us</span></h1>'+ZIG+
+  '<p class="lead">Whether you want work done, want to join as a freelancer, or simply have a question — WhatsApp is the fastest route. Email works too.</p></div></section>'+
+  '<section class="block" style="padding-top:34px"><div class="wrap"><div class="split" style="align-items:start">'+
+  '<div style="display:grid;gap:20px">'+
+    '<div class="card contact-card reveal"><div class="card-ic" style="margin:0">'+ICONS.chat+'</div><div><h3>WhatsApp</h3>'+
+    '<a class="big-link" href="'+WA+'" target="_blank" rel="noopener">0305 8545286</a>'+
+    '<p style="margin-top:6px">Send a message with your job details, and price and timeline will be agreed right there.</p>'+
+    '<div style="margin-top:16px"><a class="btn btn-wa" href="'+waLink("Hello! I would like to contact HunarLink.")+'" target="_blank" rel="noopener">Open WhatsApp</a></div></div></div>'+
+    '<div class="card contact-card reveal"><div class="card-ic" style="margin:0">'+ICONS.mail+'</div><div><h3>Email</h3>'+
+    '<a class="big-link" href="mailto:'+EMAIL+'">'+EMAIL+'</a>'+
+    '<p style="margin-top:6px">Send detailed briefs, files or freelancer samples by email.</p></div></div>'+
+  '</div>'+
+  '<div class="form-card reveal"><h2 style="font-size:23px;font-weight:800;margin-bottom:6px">Write a Message</h2>'+
+  '<p style="color:var(--soft);font-size:15px;margin-bottom:22px">Fill in the form and tap a button — your message opens ready-made in WhatsApp or email, and sending it stays in your hands.</p>'+
+  '<form id="contactForm">'+
+  '<div class="field"><label for="cfName">Your name</label><input id="cfName" type="text" placeholder="For example: Ahmed Khan" autocomplete="name"></div>'+
+  '<div class="field"><label for="cfType">I am a</label><select id="cfType"><option>Client — I want work done</option><option>Freelancer — I want to join</option><option>Just a question</option></select></div>'+
+  '<div class="field"><label for="cfService">Service</label><select id="cfService">'+opts+'<option>Other / Not decided yet</option></select></div>'+
+  '<div class="field"><label for="cfMsg">Message</label><textarea id="cfMsg" placeholder="Describe your job or your skill..."></textarea></div>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:12px"><button type="button" class="btn btn-wa" id="sendWa">Send on WhatsApp</button>'+
+  '<button type="button" class="btn btn-ghost" id="sendMail">Send by Email</button></div>'+
+  '<p class="form-note">Form data is not stored on the website — your message goes directly from your WhatsApp or email app.</p>'+
+  '</form></div>'+
+  '</div></div></section>';
+}
+function policyPage(p){
+  return '<section class="page-head"><div class="wrap"><nav class="crumbs"><a href="#/">Home</a> / '+esc(p.title)+'</nav>'+
+  '<h1>'+esc(p.title)+'</h1>'+ZIG+'<p class="updated">Last updated: '+esc(p.updated)+'</p></div></section>'+
+  '<section class="block" style="padding-top:20px"><div class="wrap"><div class="prose reveal in">'+
+  p.sections.map(function(sec){return '<h2>'+esc(sec[0])+'</h2>'+sec[1].map(function(x){return '<p>'+esc(x)+'</p>';}).join("");}).join("")+
+  '</div></div></section>';
+}
+function notFoundPage(){
+  return '<section class="page-head"><div class="wrap"><h1>Page <span class="grad-text">Not Found</span></h1>'+ZIG+
+  '<p class="lead">The page you are looking for is not here. Start from the home page or browse our services.</p>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:28px"><a class="btn btn-primary" href="#/">Home Page</a><a class="btn btn-ghost" href="#/services">Services</a></div>'+
+  '</div></section>';
+}
+
+var TITLES = {
+  home:["HunarLink — Connecting Clients and Freelancers","Video editing, AI videos, graphic design, photo editing, website development and digital marketing — find the skill here, get the work done here."],
+  services:["Services — HunarLink","Full details of six service categories: video editing, photo editing, AI videos, graphic design, website development and digital marketing."],
+  blog:["Blog and Guides — HunarLink","Starting freelancing, writing a strong proposal, hiring well and avoiding online scams — free guides in plain English."],
+  about:["About Us — HunarLink","HunarLink connects clients and freelancers. Our principle: clear talk, clear pricing, no false promises."],
+  faq:["FAQ — HunarLink","Clear answers to common questions: how to get work done, how payment works, and how freelancers join."],
+  contact:["Contact Us — HunarLink","Contact us on WhatsApp at 0305 8545286 or by email at Khalidaibc2@gmail.com. Whether you want work done or want to join, start with one message."],
+  privacy:["Privacy Policy — HunarLink","How HunarLink uses your information, with details about cookies and advertising."],
+  terms:["Terms of Service — HunarLink","The terms for using HunarLink: responsibilities, payments and content rules."],
+  cookies:["Cookie Policy — HunarLink","What cookies are, which ones are used, and how you can disable them."],
+  disclaimer:["Disclaimer — HunarLink","Guides are for general information, with no guarantee of earnings. Read the details."]
+};
+function setMeta(key, title, desc){
+  var t = title || (TITLES[key] && TITLES[key][0]) || TITLES.home[0];
+  var d = desc || (TITLES[key] && TITLES[key][1]) || TITLES.home[1];
+  document.title = t;
+  var m = document.querySelector('meta[name="description"]'); if(m) m.setAttribute("content", d);
+  var og = document.querySelector('meta[property="og:title"]'); if(og) og.setAttribute("content", t);
+  var od = document.querySelector('meta[property="og:description"]'); if(od) od.setAttribute("content", d);
+}
+function setActive(route){
+  var links = document.querySelectorAll("#mainNav a");
+  for(var i=0;i<links.length;i++){ links[i].classList.toggle("active", links[i].getAttribute("data-route")===route); }
+}
+var revealObs = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ var el=e.target; el.classList.add("in"); revealObs.unobserve(el);
+    var d=parseFloat(el.style.transitionDelay)||0;
+    if(el.tagName==="A") el.style.animationDelay=(d*1000)+"ms";
+    setTimeout(function(){ el.style.transitionDelay="0ms"; el.classList.add("settled"); }, 1000+d*1000); } });
+},{threshold:.12}) : null;
+function initReveal(){
+  var els = document.querySelectorAll(".reveal:not(.in)");
+  if(!revealObs){ els.forEach(function(el){el.classList.add("in");}); return; }
+  els.forEach(function(el){ revealObs.observe(el); });
+}
+
+/* ===== Elite motion: Three.js 3D hero (CDN, graceful CSS fallback), parallax, tilt ===== */
+var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var FINE_POINTER = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+var heroCleanup = null, threeLoading = false;
+function destroyHero3D(){ if(heroCleanup){ try{ heroCleanup(); }catch(e){} heroCleanup = null; } }
+function initTilt(){
+  if(REDUCED || !FINE_POINTER) return;
+  document.querySelectorAll(".card").forEach(function(card){
+    card.addEventListener("pointermove", function(ev){
+      var r = card.getBoundingClientRect();
+      var x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+      card.classList.add("tilting");
+      card.style.setProperty("--ry", ((x - .5) * 11).toFixed(2) + "deg");
+      card.style.setProperty("--rx", ((.5 - y) * 9).toFixed(2) + "deg");
+      card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+      card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+    });
+    card.addEventListener("pointerleave", function(){
+      card.classList.remove("tilting");
+      card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
+    });
+  });
+}
+function initHeroParallax(stage){
+  if(REDUCED || !FINE_POINTER || !stage) return function(){};
+  var hero = stage.closest(".hero") || stage;
+  function onMove(ev){
+    var r = stage.getBoundingClientRect();
+    var x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+    x = Math.max(-.6, Math.min(.6, x)); y = Math.max(-.6, Math.min(.6, y));
+    stage.style.setProperty("--px", (x * 16).toFixed(1) + "px");
+    stage.style.setProperty("--py", (y * 13).toFixed(1) + "px");
+    stage.style.setProperty("--drx", (x * 9).toFixed(2) + "deg");
+    stage.style.setProperty("--dry", (-y * 7).toFixed(2) + "deg");
+    stage.dataset.mx = x; stage.dataset.my = y;
+  }
+  function onLeave(){
+    stage.style.setProperty("--px", "0px"); stage.style.setProperty("--py", "0px");
+    stage.style.setProperty("--drx", "0deg"); stage.style.setProperty("--dry", "0deg");
+    stage.dataset.mx = 0; stage.dataset.my = 0;
+  }
+  hero.addEventListener("pointermove", onMove);
+  hero.addEventListener("pointerleave", onLeave);
+  return function(){ hero.removeEventListener("pointermove", onMove); hero.removeEventListener("pointerleave", onLeave); };
+}
+function buildHero3D(stage){
+  var canvas = document.getElementById("hero3d");
+  if(!canvas || !window.THREE || REDUCED) return;
+  var renderer;
+  try{
+    renderer = new THREE.WebGLRenderer({canvas: canvas, alpha: true, antialias: true});
+  }catch(e){ stage.classList.add("no-3d"); return; }
+  var mobile = window.innerWidth < 760;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.4 : 1.8));
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(46, 1, .1, 60);
+  camera.position.set(0, .25, 6.4);
+  var world = new THREE.Group(); scene.add(world);
+  scene.add(new THREE.AmbientLight(0xbfd9f5, .9));
+  var key = new THREE.PointLight(0x0891b2, 1.2, 30); key.position.set(4, 3, 5); scene.add(key);
+  var rim = new THREE.PointLight(0x7c5cd6, 1.1, 30); rim.position.set(-5, -2, 3); scene.add(rim);
+
+  /* glowing globe: point shell + wireframe + inner glow */
+  var globe = new THREE.Group(); world.add(globe);
+  var R = 1.62, pts = [], cols = [], N = mobile ? 650 : 1250;
+  var cA = new THREE.Color(0x0891b2), cB = new THREE.Color(0x0b6bcb), cC = new THREE.Color(0x7c5cd6), tmpC = new THREE.Color();
+  for(var i = 0; i < N; i++){
+    var phi = Math.acos(1 - 2 * (i + .5) / N), theta = Math.PI * (1 + Math.sqrt(5)) * i;
+    pts.push(R * Math.sin(phi) * Math.cos(theta), R * Math.cos(phi), R * Math.sin(phi) * Math.sin(theta));
+    tmpC.copy(cA).lerp(i % 3 ? cB : cC, Math.random() * .8);
+    cols.push(tmpC.r, tmpC.g, tmpC.b);
+  }
+  var pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+  pGeo.setAttribute("color", new THREE.Float32BufferAttribute(cols, 3));
+  globe.add(new THREE.Points(pGeo, new THREE.PointsMaterial({size: .035, vertexColors: true, transparent: true, opacity: .95})));
+  var wire = new THREE.LineSegments(
+    new THREE.WireframeGeometry(new THREE.SphereGeometry(R * .995, 26, 18)),
+    new THREE.LineBasicMaterial({color: 0x0b6bcb, transparent: true, opacity: .20}));
+  globe.add(wire);
+  globe.add(new THREE.Mesh(new THREE.SphereGeometry(R * .97, 40, 28),
+    new THREE.MeshBasicMaterial({color: 0xdbeafe, transparent: true, opacity: .38})));
+
+  /* connection arcs + glowing nodes */
+  var nodes = [];
+  for(var n = 0; n < 9; n++){
+    var a = Math.random() * Math.PI * 2, b = Math.acos(2 * Math.random() - 1);
+    nodes.push(new THREE.Vector3(R * Math.sin(b) * Math.cos(a), R * Math.cos(b), R * Math.sin(b) * Math.sin(a)));
+  }
+  nodes.forEach(function(v, idx){
+    var dot = new THREE.Mesh(new THREE.SphereGeometry(.045, 14, 14),
+      new THREE.MeshBasicMaterial({color: idx % 2 ? 0x7c5cd6 : 0x0891b2}));
+    dot.position.copy(v); globe.add(dot);
+    var halo = new THREE.Mesh(new THREE.SphereGeometry(.105, 14, 14),
+      new THREE.MeshBasicMaterial({color: idx % 2 ? 0x7c5cd6 : 0x0891b2, transparent: true, opacity: .18}));
+    halo.position.copy(v); globe.add(halo);
+  });
+  for(var k = 0; k < nodes.length - 1; k += 2){
+    var p0 = nodes[k], p1 = nodes[k + 1], mid = p0.clone().add(p1).multiplyScalar(.5).normalize().multiplyScalar(R * 1.34);
+    var curve = new THREE.QuadraticBezierCurve3(p0, mid, p1);
+    var arc = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(42)),
+      new THREE.LineBasicMaterial({color: 0x0891b2, transparent: true, opacity: .55}));
+    globe.add(arc);
+  }
+
+  /* orbit rings with travelling satellites */
+  var rings = [], sats = [];
+  [[2.18, 0x0891b2, 1.18, .22], [2.42, 0x7c5cd6, 1.42, -.3], [2.66, 0x0b6bcb, .95, .55]].forEach(function(cfg, idx){
+    var ring = new THREE.Mesh(new THREE.TorusGeometry(cfg[0], .0085, 8, 160),
+      new THREE.MeshBasicMaterial({color: cfg[1], transparent: true, opacity: .55}));
+    ring.rotation.x = cfg[2]; ring.rotation.y = cfg[3];
+    world.add(ring); rings.push(ring);
+    var sat = new THREE.Mesh(new THREE.SphereGeometry(.055, 16, 16), new THREE.MeshBasicMaterial({color: cfg[1]}));
+    sat.userData = {radius: cfg[0], ring: ring, speed: .35 + idx * .16, phase: idx * 2.1};
+    world.add(sat); sats.push(sat);
+  });
+
+  /* floating glass panels + gems */
+  var panels = [];
+  [[-2.45, 1.25, -.4, 0x0b6bcb], [2.5, .95, -.6, 0x7c5cd6], [2.25, -1.5, -.2, 0x0891b2], [-2.35, -1.35, -.5, 0x7c5cd6]].forEach(function(cfg, idx){
+    var g = new THREE.Group();
+    var plane = new THREE.Mesh(new THREE.PlaneGeometry(.78, .52),
+      new THREE.MeshBasicMaterial({color: cfg[3], transparent: true, opacity: .13, side: THREE.DoubleSide}));
+    var edge = new THREE.LineSegments(new THREE.EdgesGeometry(plane.geometry),
+      new THREE.LineBasicMaterial({color: cfg[3], transparent: true, opacity: .75}));
+    g.add(plane); g.add(edge);
+    for(var bar = 0; bar < 3; bar++){
+      var line = new THREE.Mesh(new THREE.PlaneGeometry(.5 - bar * .11, .035),
+        new THREE.MeshBasicMaterial({color: 0x0b6bcb, transparent: true, opacity: .55}));
+      line.position.set(-.05, .13 - bar * .13, .012); g.add(line);
+    }
+    g.position.set(cfg[0], cfg[1], cfg[2]);
+    g.rotation.y = cfg[0] < 0 ? .42 : -.42;
+    g.userData = {baseY: cfg[1], phase: idx * 1.7};
+    world.add(g); panels.push(g);
+  });
+  var gems = [];
+  for(var gi = 0; gi < (mobile ? 5 : 9); gi++){
+    var gem = new THREE.Mesh(new THREE.IcosahedronGeometry(.07 + Math.random() * .07, 0),
+      new THREE.MeshStandardMaterial({color: [0x0b6bcb, 0x7c5cd6, 0x0891b2][gi % 3], roughness: .25, metalness: .3, emissive: 0xdbeafe}));
+    gem.position.set((Math.random() - .5) * 5.6, (Math.random() - .5) * 3.9, -1 + Math.random() * 1.4);
+    gem.userData = {baseY: gem.position.y, phase: Math.random() * 6.28, spin: .4 + Math.random() * .8};
+    world.add(gem); gems.push(gem);
+  }
+
+  /* ambient particles */
+  var pCount = mobile ? 150 : 340, pPos = [];
+  for(var pi = 0; pi < pCount; pi++){
+    pPos.push((Math.random() - .5) * 8.4, (Math.random() - .5) * 5.6, -2.4 + Math.random() * 3);
+  }
+  var dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute("position", new THREE.Float32BufferAttribute(pPos, 3));
+  var dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({color: 0x5b93cf, size: .03, transparent: true, opacity: .7}));
+  scene.add(dust);
+
+  function resize(){
+    var w = canvas.clientWidth || stage.clientWidth, h = canvas.clientHeight || stage.clientHeight;
+    if(!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  var raf = 0, running = true, visible = true, t0 = performance.now();
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(en){
+    visible = en[0].isIntersecting;
+    if(visible && running && !raf) raf = requestAnimationFrame(frame);
+  }, {threshold: .02}) : null;
+  if(io) io.observe(stage);
+  function onVis(){
+    if(document.hidden){ if(raf) cancelAnimationFrame(raf); raf = 0; }
+    else if(running && visible && !raf) raf = requestAnimationFrame(frame);
+  }
+  document.addEventListener("visibilitychange", onVis);
+
+  function frame(now){
+    raf = 0;
+    if(!running || !visible || document.hidden || !document.body.contains(canvas)) return;
+    var t = (now - t0) / 1000;
+    var mx = parseFloat(stage.dataset.mx || 0), my = parseFloat(stage.dataset.my || 0);
+    globe.rotation.y = t * .16;
+    globe.rotation.x = Math.sin(t * .22) * .1;
+    world.position.y = Math.sin(t * .85) * .09;
+    world.rotation.y += ((mx * .42) - world.rotation.y) * .045;
+    world.rotation.x += ((-my * .3) - world.rotation.x) * .045;
+    rings.forEach(function(r, idx){ r.rotation.z = t * (.07 + idx * .035) * (idx % 2 ? -1 : 1); });
+    sats.forEach(function(sat){
+      var u = sat.userData, ang = t * u.speed + u.phase;
+      var v = new THREE.Vector3(Math.cos(ang) * u.radius, Math.sin(ang) * u.radius, 0);
+      v.applyEuler(u.ring.rotation); sat.position.copy(v);
+      var pulse = 1 + Math.sin(t * 3 + u.phase) * .28; sat.scale.set(pulse, pulse, pulse);
+    });
+    panels.forEach(function(pn){
+      pn.position.y = pn.userData.baseY + Math.sin(t * .9 + pn.userData.phase) * .13;
+      pn.rotation.y += Math.sin(t * .6 + pn.userData.phase) * .0016;
+    });
+    gems.forEach(function(gm){
+      gm.position.y = gm.userData.baseY + Math.sin(t * 1.1 + gm.userData.phase) * .14;
+      gm.rotation.x = t * gm.userData.spin; gm.rotation.y = t * gm.userData.spin * .8;
+    });
+    dust.rotation.y = t * .018;
+    renderer.render(scene, camera);
+    raf = requestAnimationFrame(frame);
+  }
+  stage.classList.add("has-3d");
+  raf = requestAnimationFrame(frame);
+
+  var prevCleanup = heroCleanup;
+  heroCleanup = function(){
+    running = false;
+    if(raf) cancelAnimationFrame(raf);
+    if(io) io.disconnect();
+    document.removeEventListener("visibilitychange", onVis);
+    window.removeEventListener("resize", resize);
+    scene.traverse(function(o){
+      if(o.geometry) o.geometry.dispose();
+      if(o.material){ (Array.isArray(o.material) ? o.material : [o.material]).forEach(function(m){ m.dispose(); }); }
+    });
+    renderer.dispose();
+    if(prevCleanup) prevCleanup();
+  };
+}
+function initMotion(){
+  initTilt();
+  var stage = document.getElementById("heroStage");
+  if(!stage) return;
+  var offParallax = initHeroParallax(stage);
+  heroCleanup = offParallax;
+  if(REDUCED){ stage.classList.add("no-3d"); return; }
+  if(window.THREE){ buildHero3D(stage); return; }
+  if(threeLoading) return;
+  threeLoading = true;
+  var sc = document.createElement("script");
+  sc.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+  sc.async = true;
+  sc.onload = function(){
+    threeLoading = false;
+    var st = document.getElementById("heroStage");
+    if(st) buildHero3D(st);
+  };
+  sc.onerror = function(){
+    threeLoading = false;
+    var st = document.getElementById("heroStage");
+    if(st) st.classList.add("no-3d"); /* CSS globe fallback stays visible */
+  };
+  document.head.appendChild(sc);
+}
+
+function render(){
+  destroyHero3D();
+  var hash = location.hash.replace(/^#\/?/,"");
+  var parts = hash.split("/").filter(Boolean);
+  var app = document.getElementById("app");
+  var route = parts[0] || "home";
+  document.getElementById("mobileMenu").classList.remove("open");
+  document.getElementById("burger").setAttribute("aria-expanded","false");
+  if(route==="home" || route===""){ app.innerHTML = homePage(); setMeta("home"); setActive("home"); }
+  else if(route==="services"){
+    var q = "";
+    try{ q = decodeURIComponent(parts.slice(1).join("/")); }catch(e){ q = parts.slice(1).join("/"); }
+    app.innerHTML = servicesPage(q); setMeta("services"); setActive("services");
+  }
+  else if(route==="service"){
+    var s = SERVICES.filter(function(x){return x.slug===parts[1];})[0];
+    if(s){ app.innerHTML = servicePage(s); setMeta(null, s.name+" — HunarLink", s.tagline+". "+s.intro.slice(0,140)); }
+    else { app.innerHTML = notFoundPage(); setMeta(null,"Page Not Found — HunarLink",""); }
+    setActive("services");
+  }
+  else if(route==="blog"){ app.innerHTML = blogPage(); setMeta("blog"); setActive("blog"); }
+  else if(route==="article"){
+    var a = ARTICLES.filter(function(x){return x.slug===parts[1];})[0];
+    if(a){ app.innerHTML = articlePage(a); setMeta(null, a.title+" — HunarLink", a.excerpt); }
+    else { app.innerHTML = notFoundPage(); setMeta(null,"Page Not Found — HunarLink",""); }
+    setActive("blog");
+  }
+  else if(route==="about"){ app.innerHTML = aboutPage(); setMeta("about"); setActive("about"); }
+  else if(route==="faq"){ app.innerHTML = faqPage(); setMeta("faq"); setActive("faq"); }
+  else if(route==="contact"){ app.innerHTML = contactPage(); setMeta("contact"); setActive("contact"); }
+  else if(POLICIES[route]){ app.innerHTML = policyPage(POLICIES[route]); setMeta(route); setActive(""); }
+  else { app.innerHTML = notFoundPage(); setMeta(null,"Page Not Found — HunarLink",""); setActive(""); }
+  window.scrollTo(0,0);
+  initReveal();
+  bindPage();
+  initMotion();
+}
+function bindPage(){
+  var sf = document.getElementById("heroSearch");
+  if(sf){ sf.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var v = document.getElementById("heroSearchInput").value.trim();
+    location.hash = v ? "#/services/"+encodeURIComponent(v) : "#/services";
+  }); }
+  var qs = document.querySelectorAll(".faq-q");
+  qs.forEach(function(btn){ btn.addEventListener("click", function(){
+    var item = btn.parentElement, open = item.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }); });
+  function contactText(){
+    var name = document.getElementById("cfName").value.trim();
+    var type = document.getElementById("cfType").value;
+    var svc = document.getElementById("cfService").value;
+    var msg = document.getElementById("cfMsg").value.trim();
+    return "Hello! I am "+(name||"—")+" ("+type+"). Service: "+svc+".\n"+(msg||"I would like more information about this.");
+  }
+  var bw = document.getElementById("sendWa"), bm = document.getElementById("sendMail");
+  if(bw) bw.addEventListener("click", function(){ window.open(waLink(contactText()), "_blank", "noopener"); });
+  if(bm) bm.addEventListener("click", function(){
+    location.href = "mailto:"+EMAIL+"?subject="+encodeURIComponent("HunarLink — "+document.getElementById("cfService").value)+"&body="+encodeURIComponent(contactText());
+  });
+}
+document.getElementById("footServices").innerHTML = SERVICES.map(function(s){
+  return '<li><a href="#/service/'+s.slug+'">'+esc(s.name)+'</a></li>';
+}).join("");
+var burger = document.getElementById("burger"), mMenu = document.getElementById("mobileMenu");
+burger.addEventListener("click", function(){
+  var open = mMenu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open ? "true" : "false");
+});
+window.addEventListener("scroll", function(){
+  document.getElementById("topNav").classList.toggle("scrolled", window.scrollY > 24);
+  if(!REDUCED) document.documentElement.style.setProperty("--scrollY", Math.min(window.scrollY, 1600) + "px");
+}, {passive:true});
+var cookieBanner = document.getElementById("cookieBanner");
+setTimeout(function(){ cookieBanner.classList.add("show"); }, 900);
+function hideCookie(){ cookieBanner.classList.remove("show"); }
+document.getElementById("cookieAll").addEventListener("click", hideCookie);
+document.getElementById("cookieEssential").addEventListener("click", hideCookie);
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
